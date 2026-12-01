@@ -9,7 +9,21 @@ export 'package:google_sign_in_platform_interface/google_sign_in_platform_interf
     show SignInOption;
 
 class AppGoogleSignInPlugin {
-  static void registerWith() {
+  /// Web 平台的 generated_plugin_registrant 会以
+  /// `registerWith(registrar)` 调用（传入 flutter_web_plugins 的 Registrar），
+  /// 而 Android/iOS 的 dartPluginClass 注册是无参调用。
+  /// 用可选参数兼容两种方式（注册逻辑本身不需要 registrar）。
+  static void registerWith([Object? registrar]) {
+    // 【必须最先判断】Web 上 defaultTargetPlatform 会按浏览器 UA 返回
+    // android/iOS，不先拦住会误注册移动端实现（MethodChannel 在 web 上
+    // 是 no-op，signIn 会永远挂起）。
+    // Web 的 Google 登录改由 firebase_auth 的 signInWithPopup 完成
+    // （见 AuthRepository._signInWithGoogleOnWeb），这里不注册任何实现，
+    // 也就不会加载 GIS 的 gsi/client 脚本。
+    if (kIsWeb) {
+      return;
+    }
+
     if (defaultTargetPlatform == TargetPlatform.android) {
       GoogleSignInPlatform.instance = GoogleSignInAndroid();
       return;

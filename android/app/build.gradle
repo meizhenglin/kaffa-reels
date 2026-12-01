@@ -67,11 +67,12 @@ android {
     buildTypes {
         release {
             signingConfig keystorePropertiesFile.exists() ? signingConfigs.release : signingConfigs.debug
-            // 启用 R8 但配置为不做任何移除或混淆
-            minifyEnabled false
-            shrinkResources false
-            // 显式配置 R8 不进行优化
-            project.ext.set("flutter.minifierEnabled", false)
+            // 【Google Play 技术质量要求】2027 年 2 月起，DEX > 10MB 的应用要求
+            // 混淆 / 优化 / 缩减 三项各 ≥ 25%，必须启用 R8（AGP 8.11 会生成
+            // r8.json，Play 据此精确统计三项指标）。
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
             signingConfig keystorePropertiesFile.exists() ? signingConfigs.release : signingConfigs.debug

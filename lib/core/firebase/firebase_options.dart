@@ -25,12 +25,12 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'YOUR_WEB_API_KEY',
-    appId: '1:YOUR_PROJECT_NUMBER:web:YOUR_APP_ID',
-    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-    projectId: 'YOUR_PROJECT_ID',
-    authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-    storageBucket: 'YOUR_PROJECT_ID.appspot.com',
+    apiKey: 'AIzaSyDwmNFZZAX6ezA_gwA88KZtFe_Ek2Vne4A',
+    appId: '1:278933660671:web:fd054ce553b209ae89bdca',
+    messagingSenderId: '278933660671',
+    projectId: 'qahwatv-eec1c',
+    authDomain: 'qahwatv-eec1c.firebaseapp.com',
+    storageBucket: 'qahwatv-eec1c.firebasestorage.app',
   );
 
   static const FirebaseOptions android = FirebaseOptions(

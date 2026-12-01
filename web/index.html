@@ -39,6 +39,17 @@
   -->
   <title>Kaffa Reels</title>
   <link rel="manifest" href="manifest.json">
+
+  <!--
+    Firebase JS SDK（compat/UMD 版）
+    firebase_auth 的 Web 插件运行时依赖 window.firebase 全局对象。
+    注意必须用带 -compat 后缀的 UMD 版本：不带后缀的 firebase-app.js /
+    firebase-auth.js 是 ESM 模块（含 import/export），直接以普通 <script>
+    引入会报 "Cannot use import statement outside a module"，导致整个页面
+    白屏。版本需与 pubspec.lock 里 firebase_auth_web 插件兼容（v11.x）。
+  -->
+  <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-auth-compat.js"></script>
 </head>
 <body>
   <!--

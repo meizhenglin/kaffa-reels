@@ -11,7 +11,9 @@
 /// ============================================================================
 library;
 
-import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart' show kIsWeb;
+
+import 'os_stub.dart' if (dart.library.io) 'os_io.dart' show RuntimeOS;
 
 class AppConfig {
   AppConfig._();
@@ -133,8 +135,17 @@ class AppConfig {
   /// 区分平台下发，iOS 必须带 iOS 身份（3/3002）才能拿到 iOS 侧的商品
   /// 配置，所以不能再靠打包前手动改这里 —— 直接运行时判断。
   /// Android 及其他平台走 Android 身份（2/2002），行为与之前一致。
-  static String get currentXClient =>
-      Platform.isIOS ? iOSXClient : androidXClient;
+  static String get currentXClient {
+    // 【Web 构建安全】dart:io 的 Platform 在 Web 上不可用（访问即抛
+    // Unsupported operation: Platform._operatingSystem），这里改用
+    // runtime_os.dart 的条件导入隔离。
+    // Web 端走 Android 身份（2/2002）：与 runtimeOsName 在 web 返回
+    // 'Android' 的约定一致，Web 支付走 H5 渠道，对齐 Android 商品配置。
+    if (kIsWeb) {
+      return androidXClient;
+    }
+    return RuntimeOS.isIOS ? iOSXClient : androidXClient;
+  }
 
   // ==================== 版本号 ====================
   // ⚠️ 这里**不要**再写版本号。

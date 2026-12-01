@@ -12,6 +12,10 @@ dependencies:
   google_sign_in_android: ^6.2.1
   google_sign_in_ios: ^5.9.0
   google_sign_in_platform_interface: ^2.5.0
+  # Web 端基于 Google Identity Services（One Tap），
+  # 配置 serverClientId 后 signIn 返回的 idToken 是 Google 原始 JWT，
+  # 与 Android/iOS 端一致，可直接用于后端校验
+  google_sign_in_web: ^0.12.4
 
 flutter:
   plugin:
@@ -22,3 +26,6 @@ flutter:
         dartPluginClass: AppGoogleSignInPlugin
       macos:
         dartPluginClass: AppGoogleSignInPlugin
+      web:
+        pluginClass: AppGoogleSignInPlugin
+        fileName: app_google_sign_in.dart

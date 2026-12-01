@@ -1,10 +1,39 @@
-# 保持所有类不被混淆
+# ============================================================================
+# R8 混淆规则（2026-11-30 启用）
+#
+# 对应 Google Play 技术质量要求：DEX 未压缩 > 10MB 的应用，
+# 混淆 / 优化 / 缩减 三项各 ≥ 25%（2027 年 2 月起生效）。
+#
+# 原则：
+#  - GMS / Firebase / AdMob / Billing / Facebook / WebView 等官方 SDK 的
+#    AAR 自带 consumer proguard 规则，R8 会自动合并，不再手动 keep-all；
+#    keep-all 范围越大，Play 统计的三项指标越低，非必要不 keep。
+#  - 仅对反射 + JNI 严重的 SDK（MobSDK / ShareSDK / 阿里云）保留宽规则。
+# ============================================================================
+
+# ---------------- 通用属性 ----------------
 -keepattributes *Annotation*
--keepattributes Signature
+-keepattributes Signature,InnerClasses,EnclosingMethod
 -keepattributes JavascriptInterface
 -keepattributes SourceFile,LineNumberTable
 
-# 阿里云
+# ---------------- JNI / 反射基础 ----------------
+-keepclasseswithmembernames class * {
+    native <methods>;
+}
+
+# ---------------- MobSDK / ShareSDK（反射 + JNI，必须宽 keep） ----------------
+-keep class com.mob.** { *; }
+-keep interface com.mob.** { *; }
+-keep class cn.sharesdk.** { *; }
+-keep interface cn.sharesdk.** { *; }
+-keep class com.mob.tools.** { *; }
+-keep class **.R$* { public static <fields>; }
+-dontwarn com.mob.**
+-dontwarn cn.sharesdk.**
+-dontwarn com.mob.tools.**
+
+# ---------------- 阿里云播放器（JNI） ----------------
 -keep class com.alivc.** { *; }
 -keep class com.aliyun.** { *; }
 -keep class com.cicada.** { *; }
@@ -12,49 +41,17 @@
 -dontwarn com.aliyun.**
 -dontwarn com.cicada.**
 
-# MobSDK / MobCommon
--keep class com.mob.** { *; }
--keep interface com.mob.** { *; }
--dontwarn com.mob.**
-
-# ShareSDK
--keep class cn.sharesdk.** { *; }
--keep interface cn.sharesdk.** { *; }
--keep class cn.sharesdk.framework.** { *; }
--keep class com.mob.tools.** { *; }
--keep class **.R$* { public static <fields>; }
--dontwarn cn.sharesdk.**
--dontwarn com.mob.tools.**
-
-# Firebase
--keep class com.google.firebase.** { *; }
--keep class com.google.android.gms.** { *; }
--keep class io.flutter.plugins.firebasecore.** { *; }
--dontwarn com.google.firebase.**
--dontwarn com.google.android.gms.**
-
-# Flutter embedding
--keep class io.flutter.embedding.** { *; }
--keep class io.flutter.plugin.** { *; }
--keep class io.flutter.plugins.** { *; }
+# ---------------- Flutter ----------------
+# 引擎与插件自带 consumer 规则；插件由 GeneratedPluginRegistrant 直接
+# new 出来（无反射），无需 keep-all。
 -dontwarn io.flutter.**
 
-# WebView Flutter - 完整保护
--keep class com.flutter_webview_plugin.** { *; }
--keep class io.flutter.plugins.webviewflutter.** { *; }
--keep class io.flutter.webviewflutter.** { *; }
--keep class * extends io.flutter.plugins.webviewflutter.WebViewFlutterPlugin { *; }
--keep class * extends io.flutter.plugins.webviewflutter.FlutterWebViewPlugin { *; }
--dontwarn io.flutter.plugins.webviewflutter.**
--dontwarn io.flutter.webviewflutter.**
+# ---------------- Facebook ----------------
+-dontwarn com.facebook.**
 
-# Google Mobile Ads
--keep class com.google.android.gms.ads.** { *; }
--keep class com.google.ads.** { *; }
+# ---------------- GMS / Firebase / AdMob / Billing ----------------
+-dontwarn com.google.android.gms.**
 -dontwarn com.google.android.gms.ads.**
 -dontwarn com.google.ads.**
-
-# 保持所有 native 方法
--keepclasseswithmembernames class * {
-    native <methods>;
-}
+-dontwarn com.google.firebase.**
+-dontwarn com.android.billingclient.**

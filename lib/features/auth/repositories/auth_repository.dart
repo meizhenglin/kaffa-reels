@@ -6,6 +6,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:logger/logger.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
+// Web 走 Firebase signInWithPopup（见 _signInWithGoogleOnWeb），不需要
+// GoogleSignInClient；只有 dart:io 平台才加载移动端 google_sign_in 实现。
 import 'google_sign_in_client_stub.dart'
     if (dart.library.io) 'google_sign_in_client_mobile.dart';
 
@@ -248,15 +250,13 @@ class AuthRepository {
     if (!FirebaseService.isInitialized) {
       return false;
     }
-    if (kIsWeb) {
-      return false;
-    }
-    // Google Play 和平台端都支持 Google 登录
+    // Web 走 Firebase signInWithPopup（Firebase 授权域名默认允许 localhost），
+    // 移动端走 GoogleSignIn → idToken → Firebase → 后端。
     return true;
   }
 
   void _initializeGoogleSignInIfSupported() {
-    if (!isGoogleSignInSupported || _googleSignIn != null) {
+    if (kIsWeb || !isGoogleSignInSupported || _googleSignIn != null) {
       return;
     }
 
@@ -426,6 +426,12 @@ class AuthRepository {
 
   Future<UserModel> signInWithGoogle() async {
     await _ensureFirebaseAuthReady();
+    // Web 用 Firebase Auth 自己的 OAuth 弹窗：只校验 Firebase Console 的
+    // 「已获授权域名」（默认含 localhost），不依赖 Google Cloud Console 的
+    // 「已获授权的 JavaScript 来源」，前端也无需暴露 OAuth Client ID。
+    if (kIsWeb) {
+      return _signInWithGoogleOnWeb();
+    }
     _initializeGoogleSignInIfSupported();
     final googleSignIn = _requiredGoogleSignIn;
 
@@ -555,9 +561,98 @@ class AuthRepository {
       throw FirebaseAuthException(code: 'user-not-found');
     }
 
+    return _finishGoogleSignIn(
+      user: user,
+      idToken: googleAuth.idToken!,
+      accessToken: googleAuth.accessToken,
+      email: googleUser.email,
+      displayName: googleUser.displayName ?? user.displayName,
+      avatar: googleUser.photoUrl ?? user.photoURL,
+      stopwatch: stopwatch,
+    );
+  }
+
+  /// Web 端 Google 登录：走 Firebase Auth 自己的 OAuth 弹窗。
+  ///
+  /// Firebase 通过 authDomain 代理自家的 OAuth 客户端，只校验 Firebase
+  /// Console 的「已获授权域名」（默认包含 localhost），不像 GIS 那样要求
+  /// 在 Google Cloud Console 登记「已获授权的 JavaScript 来源」，因此本地
+  /// 开发无需任何额外的云端配置。
+  Future<UserModel> _signInWithGoogleOnWeb() async {
+    final stopwatch = Stopwatch()..start();
+    debugPrint('[GoogleLoginFlow] web: firebase signInWithPopup');
+    _logger.i('[AuthRepo] Web Google sign-in via Firebase popup');
+
+    final UserCredential userCredential;
+    try {
+      userCredential = await _auth.signInWithPopup(
+        GoogleAuthProvider()
+          ..setCustomParameters(<String, String>{
+            'prompt': 'select_account',
+          }),
+      );
+    } on FirebaseAuthException catch (e) {
+      final code = e.code.toLowerCase();
+      if (code.contains('popup-closed') ||
+          code.contains('canceled') ||
+          code.contains('cancelled') ||
+          code.contains('web-context-canceled')) {
+        throw AuthCancelledException();
+      }
+      _logger.e('[AuthRepo] Firebase Google popup failed: ${e.code}');
+      throw _normalizeGoogleSignInError(e);
+    } catch (e, stackTrace) {
+      _logger.e(
+        '[AuthRepo] Firebase Google popup failed: $e',
+        error: e,
+        stackTrace: stackTrace,
+      );
+      throw _normalizeGoogleSignInError(e);
+    }
+
+    final user = userCredential.user;
+    if (user == null) {
+      throw FirebaseAuthException(code: 'user-not-found');
+    }
+    final credential = userCredential.credential;
+    final oauth = credential is OAuthCredential ? credential : null;
+    final idToken = oauth?.idToken;
+    if (idToken == null || idToken.isEmpty) {
+      throw FirebaseAuthException(
+        code: 'missing-google-id-token',
+        message: 'Firebase Google popup did not return an idToken.',
+      );
+    }
+    debugPrint(
+      '[GoogleLoginFlow] web popup completed in ${stopwatch.elapsedMilliseconds}ms '
+      'hasAccessToken=${oauth?.accessToken != null} hasIdToken=true',
+    );
+
+    return _finishGoogleSignIn(
+      user: user,
+      idToken: idToken,
+      accessToken: oauth?.accessToken,
+      email: user.email ?? '',
+      displayName: user.displayName,
+      avatar: user.photoURL,
+      stopwatch: stopwatch,
+    );
+  }
+
+  /// Google 登录成功后的公共收尾：与后端交换 token、刷新 Firebase ID token、
+  /// 生成 UserModel。移动端（google_sign_in）和 Web（Firebase popup）共用。
+  Future<UserModel> _finishGoogleSignIn({
+    required User user,
+    required String idToken,
+    String? accessToken,
+    required String email,
+    String? displayName,
+    String? avatar,
+    required Stopwatch stopwatch,
+  }) async {
     final backendStopwatch = Stopwatch()..start();
     final googlePassportPayload = jsonEncode({
-      'idToken': googleAuth.idToken,
+      'idToken': idToken,
       'code': 0,
       'message': 'Sign in successful',
     });
@@ -567,11 +662,11 @@ class AuthRepository {
     final backendSynced = await _syncBackendToken(
       () => apiServiceProvider.googleLogin(
         passportName: googlePassportPayload,
-        idToken: googleAuth.idToken!,
-        accessToken: googleAuth.accessToken,
-        email: googleUser!.email,
-        displayName: googleUser.displayName ?? user.displayName,
-        avatar: googleUser.photoUrl ?? user.photoURL,
+        idToken: idToken,
+        accessToken: accessToken,
+        email: email,
+        displayName: displayName,
+        avatar: avatar,
       ),
     );
     debugPrint(
@@ -1030,18 +1125,22 @@ class AuthRepository {
       _logger.w('[AuthRepo] Firebase signOut failed: $e');
     }
 
-    try {
-      await _requiredGoogleSignIn.disconnect();
-    } catch (e) {
-      signOutError ??= e;
-      _logger.w('[AuthRepo] Google disconnect failed: $e');
-    }
+    // Web 走 Firebase popup，没有创建 GoogleSignIn 客户端，跳过这两步，
+    // 否则 _requiredGoogleSignIn 会抛 not-configured 并污染 signOutError。
+    if (!kIsWeb) {
+      try {
+        await _requiredGoogleSignIn.disconnect();
+      } catch (e) {
+        signOutError ??= e;
+        _logger.w('[AuthRepo] Google disconnect failed: $e');
+      }
 
-    try {
-      await _requiredGoogleSignIn.signOut();
-    } catch (e) {
-      signOutError ??= e;
-      _logger.w('[AuthRepo] Google signOut failed: $e');
+      try {
+        await _requiredGoogleSignIn.signOut();
+      } catch (e) {
+        signOutError ??= e;
+        _logger.w('[AuthRepo] Google signOut failed: $e');
+      }
     }
 
     // 清掉 TikTok WebView 残留的 cookies / cache，
