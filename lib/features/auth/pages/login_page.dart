@@ -10,6 +10,7 @@ import '../../payment/providers/membership_provider.dart'
     show memberStateProvider;
 import '../../../app/providers/app_providers.dart';
 import '../../../core/config/build_flavor.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// 是否在登录页显示 Facebook 登录按钮。
 ///
@@ -80,6 +81,7 @@ class _LoginPageState extends ConsumerState<LoginPage>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       resizeToAvoidBottomInset: true,
       body: Stack(
@@ -128,11 +130,11 @@ class _LoginPageState extends ConsumerState<LoginPage>
                           minHeight: 20,
                         ),
                       ),
-                      const Expanded(
+                      Expanded(
                         child: Center(
                           child: Text(
-                            'Log in to ${BuildFlavor.brandName}',
-                            style: TextStyle(
+                            l10n.loginToBrand(BuildFlavor.brandName),
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 18,
                               fontWeight: FontWeight.w500,
@@ -182,7 +184,7 @@ class _LoginPageState extends ConsumerState<LoginPage>
                       return Column(
                         children: [
                           _PlatformButton(
-                            label: 'Use E-Mail',
+                            label: l10n.useEmail,
                             icon: Icons.email_outlined,
                             iconPath: 'assets/images/email_icon.png',
                             isLoading: false,
@@ -216,7 +218,7 @@ class _LoginPageState extends ConsumerState<LoginPage>
                                   .watch(authProvider)
                                   .isLoading;
                               return _GoogleSignInButton(
-                                label: 'Continue with Google',
+                                label: l10n.login_google,
                                 isLoading: isLoading,
                                 onTap: () async {
                                   if (!_appIsInForeground ||
@@ -265,9 +267,9 @@ class _LoginPageState extends ConsumerState<LoginPage>
                                                       ),
                                                 ),
                                                 const SizedBox(height: 8),
-                                                const Text(
-                                                  'Signing in...',
-                                                  style: TextStyle(
+                                                Text(
+                                                  l10n.signingIn,
+                                                  style: const TextStyle(
                                                     fontSize: 13,
                                                     fontWeight: FontWeight.w500,
                                                   ),
@@ -326,9 +328,9 @@ class _LoginPageState extends ConsumerState<LoginPage>
                                               ),
                                             ),
                                             const SizedBox(height: 10),
-                                            const Text(
-                                              'Login Successful!',
-                                              style: TextStyle(
+                                            Text(
+                                              l10n.loginSuccess,
+                                              style: const TextStyle(
                                                 fontSize: 13,
                                                 fontWeight: FontWeight.bold,
                                               ),
@@ -398,7 +400,7 @@ class _LoginPageState extends ConsumerState<LoginPage>
                                   // Show error dialog - auto close after 2 seconds
                                   final errorMsg =
                                       ref.read(authProvider).errorMessage ??
-                                      'Login failed. Please try again.';
+                                      l10n.loginFailed;
                                   showDialog(
                                     context: context,
                                     barrierDismissible: false,
@@ -459,7 +461,7 @@ class _LoginPageState extends ConsumerState<LoginPage>
                                     .watch(authProvider)
                                     .isLoading;
                                 return _PlatformButton(
-                                  label: 'Continue with Facebook',
+                                  label: l10n.loginFacebook,
                                   icon: Icons.facebook,
                                   iconPath: 'assets/images/facebook_icon.png',
                                   isLoading: isLoading,
@@ -499,7 +501,7 @@ class _LoginPageState extends ConsumerState<LoginPage>
                             Consumer(
                               builder: (_, ref, __) {
                                 return _PlatformButton(
-                                  label: 'Continue with TikTok',
+                                  label: l10n.loginTiktok,
                                   icon: Icons.music_note,
                                   iconPath: 'assets/images/tiktok_icon.png',
                                   isLoading: _tiktokSignInInProgress,
@@ -548,9 +550,9 @@ class _LoginPageState extends ConsumerState<LoginPage>
                                                         ),
                                                   ),
                                                   const SizedBox(height: 8),
-                                                  const Text(
-                                                    'Signing in...',
-                                                    style: TextStyle(
+                                                  Text(
+                                                    l10n.signingIn,
+                                                    style: const TextStyle(
                                                       fontSize: 13,
                                                       fontWeight:
                                                           FontWeight.w500,
@@ -610,9 +612,9 @@ class _LoginPageState extends ConsumerState<LoginPage>
                                                 ),
                                               ),
                                               const SizedBox(height: 10),
-                                              const Text(
-                                                'Login Successful!',
-                                                style: TextStyle(
+                                              Text(
+                                                l10n.loginSuccess,
+                                                style: const TextStyle(
                                                   fontSize: 13,
                                                   fontWeight: FontWeight.bold,
                                                 ),
@@ -671,7 +673,7 @@ class _LoginPageState extends ConsumerState<LoginPage>
 
                                     final errorMsg =
                                         ref.read(authProvider).errorMessage ??
-                                        'Login failed. Please try again.';
+                                        l10n.loginFailed;
                                     showDialog(
                                       context: context,
                                       barrierDismissible: false,
@@ -732,7 +734,7 @@ class _LoginPageState extends ConsumerState<LoginPage>
                             Consumer(
                               builder: (_, ref, __) {
                                 return _PlatformButton(
-                                  label: 'Continue with Apple',
+                                  label: l10n.login_apple,
                                   icon: Icons.apple,
                                   iconPath: 'assets/images/apple_icon.png',
                                   isLoading: _appleSignInInProgress,
@@ -780,9 +782,9 @@ class _LoginPageState extends ConsumerState<LoginPage>
                                                         ),
                                                   ),
                                                   const SizedBox(height: 8),
-                                                  const Text(
-                                                    'Signing in...',
-                                                    style: TextStyle(
+                                                  Text(
+                                                    l10n.signingIn,
+                                                    style: const TextStyle(
                                                       fontSize: 13,
                                                       fontWeight:
                                                           FontWeight.w500,
@@ -842,9 +844,9 @@ class _LoginPageState extends ConsumerState<LoginPage>
                                                 ),
                                               ),
                                               const SizedBox(height: 10),
-                                              const Text(
-                                                'Login Successful!',
-                                                style: TextStyle(
+                                              Text(
+                                                l10n.loginSuccess,
+                                                style: const TextStyle(
                                                   fontSize: 13,
                                                   fontWeight: FontWeight.bold,
                                                 ),
@@ -917,7 +919,7 @@ class _LoginPageState extends ConsumerState<LoginPage>
                                     // Show error dialog - auto close after 2 seconds
                                     final errorMsg =
                                         ref.read(authProvider).errorMessage ??
-                                        'Login failed. Please try again.';
+                                        l10n.loginFailed;
                                     showDialog(
                                       context: context,
                                       barrierDismissible: false,
@@ -990,17 +992,16 @@ class _LoginPageState extends ConsumerState<LoginPage>
                     child: Center(
                       child: RichText(
                         text: TextSpan(
-                          text:
-                              'Do not have ${BuildFlavor.brandName} account? ',
+                          text: '${l10n.doNotHaveBrandAccount(BuildFlavor.brandName)} ',
                           style: const TextStyle(
                             color: Color(0xFF999999),
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
                           ),
-                          children: const [
+                          children: [
                             TextSpan(
-                              text: 'Sign up',
-                              style: TextStyle(
+                              text: l10n.login_signUp,
+                              style: const TextStyle(
                                 color: Color(0xFF8F4EFF),
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,

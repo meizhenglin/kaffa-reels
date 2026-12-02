@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/config/build_flavor.dart';
+import '../../../l10n/app_localizations.dart';
 import '../models/payment_channel.dart';
 import '../models/hai_pay_models.dart';
 
@@ -117,6 +118,7 @@ class PaymentChannelSelector extends StatelessWidget {
   }
 
   Widget _buildHeader(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -134,10 +136,10 @@ class PaymentChannelSelector extends StatelessWidget {
             children: [
               const Icon(Icons.payment, color: Colors.white70, size: 20),
               const SizedBox(width: 8),
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Select Payment Method',
-                  style: TextStyle(
+                  l10n.paymentMethod,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -186,7 +188,7 @@ class PaymentChannelSelector extends StatelessWidget {
       return Padding(
         padding: const EdgeInsets.all(16),
         child: Text(
-          'No payment methods available for this build.',
+          AppLocalizations.of(context).noPaymentMethods,
           style: const TextStyle(color: Colors.white60),
         ),
       );

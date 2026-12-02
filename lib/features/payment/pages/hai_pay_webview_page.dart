@@ -2,9 +2,12 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../app/providers/app_providers.dart';
+import '../../../l10n/app_localizations.dart';
 import '../models/hai_pay_models.dart';
 import '../widgets/hai_pay_iframe_stub.dart'
     if (dart.library.html) '../widgets/hai_pay_iframe_web.dart' as iframe_impl;
@@ -20,7 +23,7 @@ import '../../../core/storage/storage_service.dart';
 /// - Opens H5 payment page in WebView
 /// - Polls payment status when app resumes
 /// - Reports payment result back to backend
-class HaiPayWebViewPage extends StatefulWidget {
+class HaiPayWebViewPage extends ConsumerStatefulWidget {
   const HaiPayWebViewPage({
     super.key,
     required this.paymentUrl,
@@ -75,14 +78,17 @@ class HaiPayWebViewPage extends StatefulWidget {
   }
 
   @override
-  State<HaiPayWebViewPage> createState() => _HaiPayWebViewPageState();
+  ConsumerState<HaiPayWebViewPage> createState() => _HaiPayWebViewPageState();
 }
 
-class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
+class _HaiPayWebViewPageState extends ConsumerState<HaiPayWebViewPage>
     with WidgetsBindingObserver {
   WebViewController? _controller; // null on web
-  final HaiPayService _haiPayService = HaiPayService(
-    dioClient: DioClient(),
+  // Reuse the app-wide DioClient instead of creating a new one per payment page:
+  // a fresh instance rebuilds the Dio adapter and all interceptors on every open.
+  late final DioClient _dioClient = ref.read(dioClientProvider);
+  late final HaiPayService _haiPayService = HaiPayService(
+    dioClient: _dioClient,
     storage: StorageService(),
   );
 
@@ -95,6 +101,8 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
   int _pollCount = 0;
   StreamSubscription<HaiPayStatus>? _pollSubscription;
   String? _lastErrorMessage;
+
+  AppLocalizations get l10n => AppLocalizations.of(context);
 
   // Navigation delegate to track page loads
   NavigationDecision _handleNavigation(NavigationRequest request) {
@@ -327,7 +335,7 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
     try {
       final storage = StorageService();
       final token = await storage.getToken();
-      final dio = DioClient().dio;
+      final dio = _dioClient.dio;
 
       final time = DateTime.now().millisecondsSinceEpoch;
       final params = {
@@ -368,8 +376,7 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
     }
 
     setState(() {
-      _lastErrorMessage =
-          'Payment not completed yet. Please complete payment first.';
+      _lastErrorMessage = l10n.paymentNotCompleted;
     });
     // Resume streaming polling so the spinner keeps tracking the order.
     _startPolling();
@@ -410,7 +417,7 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
             IconButton(
               icon: const Icon(Icons.refresh, color: Colors.white70),
               onPressed: _retryPaymentCheck,
-              tooltip: 'Retry payment check',
+              tooltip: l10n.retryPaymentCheck,
             ),
         ],
       ),
@@ -426,15 +433,15 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
         if (_isLoading)
           Container(
             color: const Color(0xFF2D2440),
-            child: const Center(
+            child: Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  CircularProgressIndicator(color: Colors.white),
-                  SizedBox(height: 16),
+                  const CircularProgressIndicator(color: Colors.white),
+                  const SizedBox(height: 16),
                   Text(
-                    'Loading payment page...',
-                    style: TextStyle(color: Colors.white70),
+                    l10n.loadingPaymentPage,
+                    style: const TextStyle(color: Colors.white70),
                   ),
                 ],
               ),
@@ -480,15 +487,15 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
         if (_isLoading)
           Container(
             color: const Color(0xFF2D2440),
-            child: const Center(
+            child: Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  CircularProgressIndicator(color: Colors.white),
-                  SizedBox(height: 16),
+                  const CircularProgressIndicator(color: Colors.white),
+                  const SizedBox(height: 16),
                   Text(
-                    'Loading payment page...',
-                    style: TextStyle(color: Colors.white70),
+                    l10n.loadingPaymentPage,
+                    style: const TextStyle(color: Colors.white70),
                   ),
                 ],
               ),
@@ -536,9 +543,9 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
               color: Colors.white70,
             ),
             const SizedBox(height: 24),
-            const Text(
-              'Open payment page',
-              style: TextStyle(
+            Text(
+              l10n.openPaymentPage,
+              style: const TextStyle(
                 color: Colors.white,
                 fontSize: 18,
                 fontWeight: FontWeight.w500,
@@ -548,10 +555,7 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 320),
               child: Text(
-                'This payment page cannot be shown inside the app. '
-                'Tap the button below to open it in a new browser tab, '
-                'then return here. We will auto-detect when payment '
-                'is complete.',
+                l10n.openPaymentPageHint,
                 style: const TextStyle(color: Colors.white60, fontSize: 14),
                 textAlign: TextAlign.center,
               ),
@@ -566,9 +570,9 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
                 ),
               ),
               icon: const Icon(Icons.open_in_new, color: Colors.white),
-              label: const Text(
-                'Open payment page',
-                style: TextStyle(color: Colors.white, fontSize: 15),
+              label: Text(
+                l10n.openPaymentPage,
+                style: const TextStyle(color: Colors.white, fontSize: 15),
               ),
               onPressed: () async {
                 final ok = await launchUrl(
@@ -578,18 +582,17 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
                 if (!ok && mounted) {
                   setState(() {
                     _lastErrorMessage =
-                        'Could not open the payment page automatically. '
-                        'Please copy this link manually:\n${widget.paymentUrl}';
+                        l10n.openPaymentPageFailed(widget.paymentUrl);
                   });
                 }
               },
             ),
             const SizedBox(height: 24),
             if (_isPolling)
-              const Row(
+              Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     width: 16,
                     height: 16,
                     child: CircularProgressIndicator(
@@ -597,10 +600,10 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
                       color: Colors.white70,
                     ),
                   ),
-                  SizedBox(width: 10),
+                  const SizedBox(width: 10),
                   Text(
-                    'Checking payment status...',
-                    style: TextStyle(color: Colors.white60, fontSize: 13),
+                    l10n.checkingPaymentStatus,
+                    style: const TextStyle(color: Colors.white60, fontSize: 13),
                   ),
                 ],
               ),
@@ -611,7 +614,7 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
                 textStyle: const TextStyle(fontSize: 14),
               ),
               onPressed: _retryPaymentCheck,
-              child: const Text('Check payment status now'),
+              child: Text(l10n.checkPaymentStatusNow),
             ),
           ],
         ),
@@ -628,6 +631,10 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
       // events that fall inside a HtmlElementView (the payment iframe), so
       // we render the dialog as a real DOM element on top of <body>.
       web_dialog.WebNativeExitDialog.show(
+        titleText: l10n.exitPaymentTitle,
+        messageText: l10n.exitPaymentMessage,
+        stayText: l10n.stay,
+        exitText: l10n.exit,
         onStay: () {
           if (!mounted) return;
           setState(() => _isCheckingClose = false);
@@ -694,9 +701,9 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Text(
-                      'Exit Payment?',
-                      style: TextStyle(
+                    Text(
+                      l10n.exitPaymentTitle,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
@@ -704,11 +711,9 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 12),
-                    const Text(
-                      'Are you sure you want to exit? If you have already '
-                      'completed payment, please wait a moment for '
-                      'confirmation.',
-                      style: TextStyle(
+                    Text(
+                      l10n.exitPaymentMessage,
+                      style: const TextStyle(
                         color: Colors.white70,
                         fontSize: 14,
                         height: 1.4,
@@ -728,7 +733,7 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
                               vertical: 10,
                             ),
                           ),
-                          child: const Text('Stay'),
+                          child: Text(l10n.stay),
                         ),
                         const SizedBox(width: 8),
                         FilledButton(
@@ -740,9 +745,9 @@ class _HaiPayWebViewPageState extends State<HaiPayWebViewPage>
                               vertical: 10,
                             ),
                           ),
-                          child: const Text(
-                            'Exit',
-                            style: TextStyle(color: Colors.white),
+                          child: Text(
+                            l10n.exit,
+                            style: const TextStyle(color: Colors.white),
                           ),
                         ),
                       ],

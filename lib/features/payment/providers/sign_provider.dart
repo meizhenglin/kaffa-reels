@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/network/api_service.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../../app/providers/app_providers.dart';
+import '../../../l10n/l10n_for_locale.dart';
 import '../../payment/providers/coin_record_provider.dart';
 import '../models/sign_model.dart';
 
@@ -43,7 +44,7 @@ class SignStateNotifier extends StateNotifier<SignState> {
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
-        errorMessage: 'Failed to load sign info',
+        errorMessage: l10nForLocale(_ref.read(localeProvider)).failedToLoadSignInfo,
       );
     }
   }
@@ -93,14 +94,15 @@ class SignStateNotifier extends StateNotifier<SignState> {
       } else {
         state = state.copyWith(
           isLoading: false,
-          errorMessage: resp.error ?? 'Sign failed',
+          errorMessage:
+              resp.error ?? l10nForLocale(_ref.read(localeProvider)).signFailed,
         );
         return false;
       }
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
-        errorMessage: 'Sign failed',
+        errorMessage: l10nForLocale(_ref.read(localeProvider)).signFailed,
       );
       return false;
     }
@@ -125,7 +127,8 @@ class SignStateNotifier extends StateNotifier<SignState> {
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
-        errorMessage: 'Failed to refresh sign info',
+        errorMessage:
+            l10nForLocale(_ref.read(localeProvider)).failedToRefreshSignInfo,
       );
     }
   }

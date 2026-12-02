@@ -2,6 +2,8 @@ import 'dart:html' as html;
 import 'dart:ui_web' as ui_web;
 import 'package:flutter/material.dart';
 
+import '../../../l10n/app_localizations.dart';
+
 /// Web 平台的 WebView 页面 - 使用 iframe
 class GameWebViewPage extends StatefulWidget {
   const GameWebViewPage({
@@ -55,7 +57,7 @@ class _GameWebViewPageState extends State<GameWebViewPage> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
-          widget.gameName ?? 'Game',
+          widget.gameName ?? AppLocalizations.of(context).games,
           style: const TextStyle(fontSize: 16),
         ),
       ),

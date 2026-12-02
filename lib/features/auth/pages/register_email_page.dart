@@ -85,6 +85,7 @@ class _RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
   }
 
   Future<void> _confirmPassword() async {
+    final l10n = AppLocalizations.of(context);
     if (!_passwordFormKey.currentState!.validate()) return;
     if (!_agreePolicy) {
       _policyShakeKey.currentState?.shake();
@@ -136,7 +137,7 @@ class _RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  errorMsg ?? 'Registration succeeded, but login failed',
+                  errorMsg ?? l10n.registrationLoginFailed,
                   textAlign: TextAlign.center,
                   style: const TextStyle(fontSize: 16),
                 ),
@@ -216,7 +217,7 @@ class _RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
               ),
               const SizedBox(height: 16),
               Text(
-                errorMsg ?? 'Registration failed',
+                errorMsg ?? l10n.registrationFailed,
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 16),
               ),
@@ -267,6 +268,7 @@ class _RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
   }
 
   Future<void> _sendCode() async {
+    final l10n = AppLocalizations.of(context);
     if (_isLoading) return;
     if (!_emailFormKey.currentState!.validate()) return;
     if (!_agreePolicy) {
@@ -317,7 +319,7 @@ class _RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
               ),
               const SizedBox(height: 16),
               Text(
-                result.message ?? 'Failed to send code',
+                result.message ?? l10n.failedToSendCode,
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 16),
               ),
@@ -334,6 +336,7 @@ class _RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
   }
 
   Future<void> _confirm() async {
+    final l10n = AppLocalizations.of(context);
     if (!_formKey.currentState!.validate()) return;
     if (!_agreePolicy) {
       _policyShakeKey.currentState?.shake();
@@ -378,7 +381,7 @@ class _RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
               ),
               const SizedBox(height: 16),
               Text(
-                result.message ?? 'Verification failed',
+                result.message ?? l10n.verificationFailed,
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 16),
               ),
@@ -428,11 +431,11 @@ class _RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
                           minHeight: 20,
                         ),
                       ),
-                      const Expanded(
+                      Expanded(
                         child: Center(
                           child: Text(
-                            'Create Account',
-                            style: TextStyle(
+                            l10n.createAccount,
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 18,
                               fontWeight: FontWeight.w500,
@@ -560,10 +563,10 @@ class _RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
                                   ),
                                   borderRadius: BorderRadius.circular(30),
                                 ),
-                                child: const Center(
+                                child: Center(
                                   child: Text(
-                                    'Obtain Verification code',
-                                    style: TextStyle(
+                                    l10n.getVerificationCode,
+                                    style: const TextStyle(
                                       color: Colors.white,
                                       fontSize: 15,
                                       fontWeight: FontWeight.w600,
@@ -602,9 +605,9 @@ class _RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
                                                 ),
                                               ),
                                             )
-                                          : const Text(
-                                              'Confirm',
-                                              style: TextStyle(
+                                          : Text(
+                                              l10n.common_confirm,
+                                              style: const TextStyle(
                                                 color: Colors.white,
                                                 fontSize: 15,
                                                 fontWeight: FontWeight.w600,
@@ -628,13 +631,13 @@ class _RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
                         children: [
                           _PasswordInput(
                             controller: _passwordController,
-                            hintText: 'Enter Password',
+                            hintText: l10n.enterPassword,
                             validator: (v) {
                               if (v == null || v.isEmpty) {
                                 return l10n.requiredField;
                               }
                               if (v.length < 6) {
-                                return 'Minimum 6 characters';
+                                return l10n.passwordTooShort;
                               }
                               return null;
                             },
@@ -642,13 +645,13 @@ class _RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
                           const SizedBox(height: 15),
                           _PasswordInput(
                             controller: _confirmPasswordController,
-                            hintText: 'Re-enter New Password',
+                            hintText: l10n.register_confirmPassword,
                             validator: (v) {
                               if (v == null || v.isEmpty) {
                                 return l10n.requiredField;
                               }
                               if (v != _passwordController.text) {
-                                return 'Passwords do not match';
+                                return l10n.passwordsDoNotMatch;
                               }
                               return null;
                             },
@@ -679,9 +682,9 @@ class _RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
                                           ),
                                         ),
                                       )
-                                    : const Text(
-                                        'Confirm',
-                                        style: TextStyle(
+                                    : Text(
+                                        l10n.common_confirm,
+                                        style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 15,
                                           fontWeight: FontWeight.w600,
@@ -725,6 +728,7 @@ class _EmailInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return TextFormField(
       controller: controller,
       enabled: enabled,
@@ -734,7 +738,7 @@ class _EmailInput extends StatelessWidget {
       cursorColor: const Color(0xFFFFFFFF),
       style: const TextStyle(color: Colors.white, fontSize: 15),
       decoration: InputDecoration(
-        hintText: 'Enter E-Mail',
+        hintText: l10n.enterEmail,
         hintStyle: const TextStyle(
           color: Color(0xFF999999),
           fontSize: 15,
@@ -798,6 +802,7 @@ class _CodeInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return TextFormField(
       controller: controller,
       enabled: enabled,
@@ -806,7 +811,7 @@ class _CodeInput extends StatelessWidget {
       cursorColor: const Color(0xFFFFFFFF),
       style: const TextStyle(color: Colors.white, fontSize: 15),
       decoration: InputDecoration(
-        hintText: 'Enter Verification Code',
+        hintText: l10n.enterVerificationCode,
         hintStyle: const TextStyle(
           color: Color(0xFF999999),
           fontSize: 15,
@@ -866,7 +871,7 @@ class _CodeInput extends StatelessWidget {
                     GestureDetector(
                       onTap: onResend == null ? null : () => onResend!(),
                       child: Text(
-                        'Resend',
+                        l10n.resend,
                         style: TextStyle(
                           color: Color(0xFF8F4EFF),
                           fontSize: 15,
@@ -1000,6 +1005,7 @@ class _PolicyCheckboxState extends State<_PolicyCheckbox>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
@@ -1030,7 +1036,7 @@ class _PolicyCheckboxState extends State<_PolicyCheckbox>
             Flexible(
               child: RichText(
                 text: TextSpan(
-                  text: 'I have read and agree ',
+                  text: '${l10n.agreeToTerms} ',
                   style: const TextStyle(
                     color: Color(0xFF999999),
                     fontSize: 13,
@@ -1038,7 +1044,7 @@ class _PolicyCheckboxState extends State<_PolicyCheckbox>
                   ),
                   children: [
                     TextSpan(
-                      text: 'User Agreement',
+                      text: l10n.userAgreement,
                       style: const TextStyle(
                         color: Color(0xFF8F4EFF),
                         fontSize: 13,
@@ -1047,8 +1053,8 @@ class _PolicyCheckboxState extends State<_PolicyCheckbox>
                       recognizer: TapGestureRecognizer()
                         ..onTap = () => context.push('/auth/user-agreement'),
                     ),
-                    const TextSpan(
-                      text: ' And ',
+                    TextSpan(
+                      text: ' ${l10n.and} ',
                       style: TextStyle(
                         color: Color(0xFF999999),
                         fontSize: 13,
@@ -1056,7 +1062,7 @@ class _PolicyCheckboxState extends State<_PolicyCheckbox>
                       ),
                     ),
                     TextSpan(
-                      text: 'Privacy Policy',
+                      text: l10n.privacyPolicy,
                       style: const TextStyle(
                         color: Color(0xFF8F4EFF),
                         fontSize: 13,

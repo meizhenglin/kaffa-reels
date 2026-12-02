@@ -189,12 +189,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activate => 'Activate';
 
   @override
-  String get monthly => 'Monthly';
-
-  @override
-  String get yearly => 'Yearly';
-
-  @override
   String get games => 'Games';
 
   @override
@@ -1332,6 +1326,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quarterly => 'Quarterly';
 
   @override
+  String get monthly => 'Monthly';
+
+  @override
+  String get yearly => 'Yearly';
+
+  @override
   String get unlockClarityLevel => 'Unlock the clarity level';
 
   @override
@@ -1345,4 +1345,194 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get haiPayPayment => 'HaiPay Payment';
+
+  @override
+  String loginToBrand(String brand) {
+    return 'Log in to $brand';
+  }
+
+  @override
+  String get useEmail => 'Use E-Mail';
+
+  @override
+  String get loginFacebook => 'Continue with Facebook';
+
+  @override
+  String get loginTiktok => 'Continue with TikTok';
+
+  @override
+  String get signingIn => 'Signing in...';
+
+  @override
+  String get loginSuccess => 'Login Successful!';
+
+  @override
+  String get loginFailed => 'Login failed. Please try again.';
+
+  @override
+  String get autoLogin => 'Auto log (expires after 30 days)';
+
+  @override
+  String get enterEmail => 'Enter E-Mail';
+
+  @override
+  String get enterPassword => 'Enter Password';
+
+  @override
+  String get enterVerificationCode => 'Enter Verification Code';
+
+  @override
+  String get getVerificationCode => 'Obtain Verification code';
+
+  @override
+  String get agreeToTerms => 'I have read and agree';
+
+  @override
+  String get registrationFailed => 'Registration failed';
+
+  @override
+  String get registrationLoginFailed =>
+      'Registration succeeded, but login failed';
+
+  @override
+  String get failedToSendCode => 'Failed to send code';
+
+  @override
+  String get verificationFailed => 'Verification failed';
+
+  @override
+  String get resend => 'Resend';
+
+  @override
+  String get photoSetting => 'Photo Setting';
+
+  @override
+  String get avatarLoadFailed => 'Failed to load avatars';
+
+  @override
+  String get avatarUpdateFailed => 'Failed to update avatar';
+
+  @override
+  String get noAvatarsAvailable => 'No avatars available';
+
+  @override
+  String get forgotPasswordHint =>
+      'Enter your email and we will send you a reset link.';
+
+  @override
+  String forgotPasswordSentHint(String email) {
+    return 'We sent a password reset link to $email. Please check your inbox.';
+  }
+
+  @override
+  String get signInCancelled => 'Sign in cancelled by user';
+
+  @override
+  String get loadingPaymentPage => 'Loading payment page...';
+
+  @override
+  String get openPaymentPage => 'Open payment page';
+
+  @override
+  String get openPaymentPageHint =>
+      'This payment page cannot be shown inside the app. Tap the button below to open it in a new browser tab, then return here. We will auto-detect when payment is complete.';
+
+  @override
+  String openPaymentPageFailed(String url) {
+    return 'Could not open the payment page automatically. Please copy this link manually:\n$url';
+  }
+
+  @override
+  String get checkPaymentStatusNow => 'Check payment status now';
+
+  @override
+  String get paymentNotCompleted =>
+      'Payment not completed yet. Please complete payment first.';
+
+  @override
+  String get retryPaymentCheck => 'Retry payment check';
+
+  @override
+  String get exitPaymentTitle => 'Exit Payment?';
+
+  @override
+  String get exitPaymentMessage =>
+      'Are you sure you want to exit? If you have already completed payment, please wait a moment for confirmation.';
+
+  @override
+  String get stay => 'Stay';
+
+  @override
+  String get exit => 'Exit';
+
+  @override
+  String get popularityHotList => 'Popularity Hot List';
+
+  @override
+  String get translatedSeries => 'Translated Series';
+
+  @override
+  String get watchNow => 'Watch Now';
+
+  @override
+  String get favorite => 'Favorite';
+
+  @override
+  String get fav => 'Fav';
+
+  @override
+  String get maybeLater => 'Maybe Later';
+
+  @override
+  String get gameDownloadRequired =>
+      'This game requires download. Please download and install to play.';
+
+  @override
+  String get noMoreGames => 'No more games';
+
+  @override
+  String get view => 'View';
+
+  @override
+  String get hlsUnsupported =>
+      'This browser may not support HLS playback for this video.';
+
+  @override
+  String get noVideoUrl => 'No video URL';
+
+  @override
+  String get videoUrlUnavailable => 'Video URL unavailable';
+
+  @override
+  String get playbackFailed => 'playback failed';
+
+  @override
+  String get purchaseVip => 'Purchase VIP';
+
+  @override
+  String get adLoading => 'Ad is loading, please try again in a moment';
+
+  @override
+  String get promotions => 'Promotions';
+
+  @override
+  String get essentialPushHint =>
+      'Get essential push notifications, alerts, and more.';
+
+  @override
+  String get promotionsHint => 'Get updates on new releases, events, and more.';
+
+  @override
+  String get shareTo => 'Share to';
+
+  @override
+  String get and => 'And';
+
+  @override
+  String doNotHaveBrandAccount(String brand) {
+    return 'Do not have $brand account?';
+  }
+
+  @override
+  String get noPaymentMethods => 'No payment methods available for this build.';
 }

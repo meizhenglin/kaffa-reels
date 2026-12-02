@@ -458,18 +458,6 @@ abstract class AppLocalizations {
   /// **'Activate'**
   String get activate;
 
-  /// No description provided for @monthly.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly'**
-  String get monthly;
-
-  /// No description provided for @yearly.
-  ///
-  /// In en, this message translates to:
-  /// **'Yearly'**
-  String get yearly;
-
   /// No description provided for @games.
   ///
   /// In en, this message translates to:
@@ -2606,6 +2594,18 @@ abstract class AppLocalizations {
   /// **'Quarterly'**
   String get quarterly;
 
+  /// No description provided for @monthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get monthly;
+
+  /// No description provided for @yearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get yearly;
+
   /// No description provided for @unlockClarityLevel.
   ///
   /// In en, this message translates to:
@@ -2635,6 +2635,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'HaiPay Payment'**
   String get haiPayPayment;
+
+  /// No description provided for @loginToBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in to {brand}'**
+  String loginToBrand(String brand);
+
+  /// No description provided for @useEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Use E-Mail'**
+  String get useEmail;
+
+  /// No description provided for @loginFacebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Facebook'**
+  String get loginFacebook;
+
+  /// No description provided for @loginTiktok.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with TikTok'**
+  String get loginTiktok;
+
+  /// No description provided for @signingIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in...'**
+  String get signingIn;
+
+  /// No description provided for @loginSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Login Successful!'**
+  String get loginSuccess;
+
+  /// No description provided for @loginFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Login failed. Please try again.'**
+  String get loginFailed;
+
+  /// No description provided for @autoLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto log (expires after 30 days)'**
+  String get autoLogin;
+
+  /// No description provided for @enterEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter E-Mail'**
+  String get enterEmail;
+
+  /// No description provided for @enterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Password'**
+  String get enterPassword;
+
+  /// No description provided for @enterVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Verification Code'**
+  String get enterVerificationCode;
+
+  /// No description provided for @getVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Obtain Verification code'**
+  String get getVerificationCode;
+
+  /// No description provided for @agreeToTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read and agree'**
+  String get agreeToTerms;
+
+  /// No description provided for @registrationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration failed'**
+  String get registrationFailed;
+
+  /// No description provided for @registrationLoginFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration succeeded, but login failed'**
+  String get registrationLoginFailed;
+
+  /// No description provided for @failedToSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to send code'**
+  String get failedToSendCode;
+
+  /// No description provided for @verificationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification failed'**
+  String get verificationFailed;
+
+  /// No description provided for @resend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend'**
+  String get resend;
+
+  /// No description provided for @photoSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo Setting'**
+  String get photoSetting;
+
+  /// No description provided for @avatarLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load avatars'**
+  String get avatarLoadFailed;
+
+  /// No description provided for @avatarUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update avatar'**
+  String get avatarUpdateFailed;
+
+  /// No description provided for @noAvatarsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No avatars available'**
+  String get noAvatarsAvailable;
+
+  /// No description provided for @forgotPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we will send you a reset link.'**
+  String get forgotPasswordHint;
+
+  /// No description provided for @forgotPasswordSentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a password reset link to {email}. Please check your inbox.'**
+  String forgotPasswordSentHint(String email);
+
+  /// No description provided for @signInCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in cancelled by user'**
+  String get signInCancelled;
+
+  /// No description provided for @loadingPaymentPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading payment page...'**
+  String get loadingPaymentPage;
+
+  /// No description provided for @openPaymentPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open payment page'**
+  String get openPaymentPage;
+
+  /// No description provided for @openPaymentPageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment page cannot be shown inside the app. Tap the button below to open it in a new browser tab, then return here. We will auto-detect when payment is complete.'**
+  String get openPaymentPageHint;
+
+  /// No description provided for @openPaymentPageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the payment page automatically. Please copy this link manually:\n{url}'**
+  String openPaymentPageFailed(String url);
+
+  /// No description provided for @checkPaymentStatusNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Check payment status now'**
+  String get checkPaymentStatusNow;
+
+  /// No description provided for @paymentNotCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment not completed yet. Please complete payment first.'**
+  String get paymentNotCompleted;
+
+  /// No description provided for @retryPaymentCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry payment check'**
+  String get retryPaymentCheck;
+
+  /// No description provided for @exitPaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit Payment?'**
+  String get exitPaymentTitle;
+
+  /// No description provided for @exitPaymentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to exit? If you have already completed payment, please wait a moment for confirmation.'**
+  String get exitPaymentMessage;
+
+  /// No description provided for @stay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get stay;
+
+  /// No description provided for @exit.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit'**
+  String get exit;
+
+  /// No description provided for @popularityHotList.
+  ///
+  /// In en, this message translates to:
+  /// **'Popularity Hot List'**
+  String get popularityHotList;
+
+  /// No description provided for @translatedSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated Series'**
+  String get translatedSeries;
+
+  /// No description provided for @watchNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Now'**
+  String get watchNow;
+
+  /// No description provided for @favorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite'**
+  String get favorite;
+
+  /// No description provided for @fav.
+  ///
+  /// In en, this message translates to:
+  /// **'Fav'**
+  String get fav;
+
+  /// No description provided for @maybeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe Later'**
+  String get maybeLater;
+
+  /// No description provided for @gameDownloadRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This game requires download. Please download and install to play.'**
+  String get gameDownloadRequired;
+
+  /// No description provided for @noMoreGames.
+  ///
+  /// In en, this message translates to:
+  /// **'No more games'**
+  String get noMoreGames;
+
+  /// No description provided for @view.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get view;
+
+  /// No description provided for @hlsUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser may not support HLS playback for this video.'**
+  String get hlsUnsupported;
+
+  /// No description provided for @noVideoUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'No video URL'**
+  String get noVideoUrl;
+
+  /// No description provided for @videoUrlUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Video URL unavailable'**
+  String get videoUrlUnavailable;
+
+  /// No description provided for @playbackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'playback failed'**
+  String get playbackFailed;
+
+  /// No description provided for @purchaseVip.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase VIP'**
+  String get purchaseVip;
+
+  /// No description provided for @adLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad is loading, please try again in a moment'**
+  String get adLoading;
+
+  /// No description provided for @promotions.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotions'**
+  String get promotions;
+
+  /// No description provided for @essentialPushHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Get essential push notifications, alerts, and more.'**
+  String get essentialPushHint;
+
+  /// No description provided for @promotionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Get updates on new releases, events, and more.'**
+  String get promotionsHint;
+
+  /// No description provided for @shareTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Share to'**
+  String get shareTo;
+
+  /// No description provided for @and.
+  ///
+  /// In en, this message translates to:
+  /// **'And'**
+  String get and;
+
+  /// No description provided for @doNotHaveBrandAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not have {brand} account?'**
+  String doNotHaveBrandAccount(String brand);
+
+  /// No description provided for @noPaymentMethods.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment methods available for this build.'**
+  String get noPaymentMethods;
 }
 
 class _AppLocalizationsDelegate

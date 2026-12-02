@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../app/providers/app_providers.dart' show localeProvider;
 import '../../../core/providers/auth_provider.dart' show apiServiceProviderRef;
+import '../../../l10n/l10n_for_locale.dart';
 import '../../recommend/models/drama.dart';
 
 const int historyPageSize = 21;
@@ -114,7 +116,8 @@ class HistoryNotifier extends StateNotifier<HistoryState> {
         status: HistoryStatus.error,
         isLoadingMore: false,
         isRefreshing: false,
-        errorMessage: response.error ?? 'Failed to load history',
+        errorMessage: response.error ??
+            l10nForLocale(_ref.read(localeProvider)).failedToLoadHistory,
       );
       return;
     }

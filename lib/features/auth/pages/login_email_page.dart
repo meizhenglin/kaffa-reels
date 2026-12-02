@@ -99,6 +99,7 @@ class _LoginEmailPageState extends ConsumerState<LoginEmailPage> {
   }
 
   Future<void> _submit() async {
+    final l10n = AppLocalizations.of(context);
     debugPrint('=== _submit called ===');
     if (!_formKey.currentState!.validate()) return;
 
@@ -166,9 +167,12 @@ class _LoginEmailPageState extends ConsumerState<LoginEmailPage> {
                 child: const Icon(Icons.check, color: Colors.white, size: 20),
               ),
               const SizedBox(height: 10),
-              const Text(
-                'Login Successful!',
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+              Text(
+                l10n.loginSuccess,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),
@@ -220,7 +224,7 @@ class _LoginEmailPageState extends ConsumerState<LoginEmailPage> {
     // Show error dialog - auto close after 2 seconds
     final errorMsg =
         ref.read(authProvider).errorMessage ??
-        'Login failed. Please try again.';
+        l10n.loginFailed;
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -298,11 +302,11 @@ class _LoginEmailPageState extends ConsumerState<LoginEmailPage> {
                           minHeight: 20,
                         ),
                       ),
-                      const Expanded(
+                      Expanded(
                         child: Center(
                           child: Text(
-                            'Log in to ${BuildFlavor.brandName}',
-                            style: TextStyle(
+                            l10n.loginToBrand(BuildFlavor.brandName),
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 18,
                               fontWeight: FontWeight.w500,
@@ -385,9 +389,9 @@ class _LoginEmailPageState extends ConsumerState<LoginEmailPage> {
                           alignment: AlignmentDirectional.centerEnd,
                           child: GestureDetector(
                             onTap: () => context.push('/auth/forgot-password'),
-                            child: const Text(
-                              'Forget Your Password',
-                              style: TextStyle(
+                            child: Text(
+                              l10n.login_forgotPassword,
+                              style: const TextStyle(
                                 color: Color(0xFFFFFFFF),
                                 fontSize: 12,
                                 fontWeight: FontWeight.w400,
@@ -417,9 +421,9 @@ class _LoginEmailPageState extends ConsumerState<LoginEmailPage> {
                                         color: Colors.white,
                                       ),
                                     )
-                                  : const Text(
-                                      'Log in',
-                                      style: TextStyle(
+                                  : Text(
+                                      l10n.login_button,
+                                      style: const TextStyle(
                                         color: Colors.white,
                                         fontSize: 16,
                                         fontWeight: FontWeight.w600,
@@ -451,9 +455,9 @@ class _LoginEmailPageState extends ConsumerState<LoginEmailPage> {
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              const Text(
-                                'Auto log (expires after 30 days)',
-                                style: TextStyle(
+                              Text(
+                                l10n.autoLogin,
+                                style: const TextStyle(
                                   color: Color(0xFFFFFFFF),
                                   fontSize: 13,
                                   fontWeight: FontWeight.w500,
@@ -477,17 +481,17 @@ class _LoginEmailPageState extends ConsumerState<LoginEmailPage> {
                       );
                     },
                     child: RichText(
-                      text: const TextSpan(
-                        text: 'Do not have StoryDrama account? ',
-                        style: TextStyle(
+                      text: TextSpan(
+                        text: '${l10n.doNotHaveBrandAccount(BuildFlavor.brandName)} ',
+                        style: const TextStyle(
                           color: Color(0xFF999999),
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
                         ),
                         children: [
                           TextSpan(
-                            text: 'Sign up',
-                            style: TextStyle(
+                            text: l10n.login_signUp,
+                            style: const TextStyle(
                               color: Color(0xFF8F4EFF),
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
@@ -516,6 +520,7 @@ class _EmailInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return TextFormField(
       controller: controller,
       keyboardType: TextInputType.emailAddress,
@@ -524,7 +529,7 @@ class _EmailInput extends StatelessWidget {
       cursorColor: const Color(0xFFFFFFFF),
       style: const TextStyle(color: Colors.white, fontSize: 15),
       decoration: InputDecoration(
-        hintText: 'Enter E-Mail',
+        hintText: l10n.enterEmail,
         hintStyle: const TextStyle(
           color: Color(0xFF999999),
           fontSize: 15,
@@ -584,6 +589,7 @@ class _PasswordInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return TextFormField(
       controller: controller,
       obscureText: obscureText,
@@ -592,7 +598,7 @@ class _PasswordInput extends StatelessWidget {
       cursorColor: const Color(0xFFFFFFFF),
       style: const TextStyle(color: Colors.white, fontSize: 15),
       decoration: InputDecoration(
-        hintText: 'Enter Password',
+        hintText: l10n.enterPassword,
         hintStyle: const TextStyle(
           color: Color(0xFF999999),
           fontSize: 15,

@@ -101,9 +101,9 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
                                     strokeWidth: 2,
                                   ),
                                 )
-                              : const Text(
-                                  'Delete',
-                                  style: TextStyle(
+                              : Text(
+                                  l10n.delete,
+                                  style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 15,
                                     fontWeight: FontWeight.w600,

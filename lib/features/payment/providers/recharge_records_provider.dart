@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/providers/app_providers.dart';
 import '../../../core/network/api_service.dart';
+import '../../../l10n/l10n_for_locale.dart';
 import '../models/recharge_record_model.dart';
 
 /// 充值/消费订单记录 provider
@@ -12,14 +13,15 @@ final rechargeRecordsProvider = StateNotifierProvider<RechargeRecordsNotifier,
     dioClient: ref.read(dioClientProvider),
     storage: ref.read(storageServiceProvider),
   );
-  return RechargeRecordsNotifier(apiService);
+  return RechargeRecordsNotifier(apiService, ref);
 });
 
 class RechargeRecordsNotifier extends StateNotifier<RechargeRecordListState> {
-  RechargeRecordsNotifier(this._apiService)
+  RechargeRecordsNotifier(this._apiService, this._ref)
       : super(const RechargeRecordListState());
 
   final ApiService _apiService;
+  final Ref _ref;
 
   Future<void> load({int page = 1, int pageSize = 20}) async {
     if (state.isLoading) return;
@@ -39,7 +41,8 @@ class RechargeRecordsNotifier extends StateNotifier<RechargeRecordListState> {
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
-        errorMessage: 'Failed to load records',
+        errorMessage:
+            l10nForLocale(_ref.read(localeProvider)).failedToLoadRecords,
       );
     }
   }

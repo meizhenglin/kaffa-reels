@@ -53,12 +53,6 @@ class GameDetail extends Equatable {
     return false;
   }
 
-  String get actionText {
-    if (isH5Game) return 'Start Playing';
-    if (isAppGame) return 'Download';
-    return 'View';
-  }
-
   @override
   List<Object?> get props => [
         id,

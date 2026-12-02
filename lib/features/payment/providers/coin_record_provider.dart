@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_service.dart';
 import '../../../app/providers/app_providers.dart';
+import '../../../l10n/l10n_for_locale.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../models/coin_record_model.dart';
 
@@ -176,7 +177,7 @@ final rechargeRecordsProvider =
     dioClient: ref.read(dioClientProvider),
     storage: ref.read(storageServiceProvider),
   );
-  return CoinRecordsNotifier(apiService, CoinRecordType.recharge);
+  return CoinRecordsNotifier(apiService, CoinRecordType.recharge, ref);
 });
 
 /// Consume records provider
@@ -186,7 +187,7 @@ final consumeRecordsProvider =
     dioClient: ref.read(dioClientProvider),
     storage: ref.read(storageServiceProvider),
   );
-  return CoinRecordsNotifier(apiService, CoinRecordType.consume);
+  return CoinRecordsNotifier(apiService, CoinRecordType.consume, ref);
 });
 
 /// Give records provider
@@ -196,11 +197,14 @@ final giveRecordsProvider =
     dioClient: ref.read(dioClientProvider),
     storage: ref.read(storageServiceProvider),
   );
-  return CoinRecordsNotifier(apiService, CoinRecordType.give);
+  return CoinRecordsNotifier(apiService, CoinRecordType.give, ref);
 });
 
 class CoinRecordsNotifier extends StateNotifier<CoinRecordListState> {
-  CoinRecordsNotifier(this._apiService, this._type) : super(const CoinRecordListState());
+  CoinRecordsNotifier(this._apiService, this._type, this._ref)
+      : super(const CoinRecordListState());
+
+  final Ref _ref;
 
   final ApiService _apiService;
   final CoinRecordType _type;
@@ -230,7 +234,8 @@ class CoinRecordsNotifier extends StateNotifier<CoinRecordListState> {
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
-        errorMessage: 'Failed to load records',
+        errorMessage:
+            l10nForLocale(_ref.read(localeProvider)).failedToLoadRecords,
       );
     }
   }

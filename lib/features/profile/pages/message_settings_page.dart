@@ -56,16 +56,14 @@ class _MessageSettingsPageState extends State<MessageSettingsPage> {
                     const SizedBox(height: 8),
                     _MessageOptionItem(
                       title: l10n.notifications,
-                      subtitle:
-                          'Get essential push notifications, alerts, and more.',
+                      subtitle: l10n.essentialPushHint,
                       isSelected: _selectedOption == 0,
                       onTap: () => setState(() => _selectedOption = 0),
                     ),
                     const SizedBox(height: 14),
                     _MessageOptionItem(
-                      title: 'Promotions',
-                      subtitle:
-                          'Get updates on new releases, events, and more.',
+                      title: l10n.promotions,
+                      subtitle: l10n.promotionsHint,
                       isSelected: _selectedOption == 1,
                       onTap: () => setState(() => _selectedOption = 1),
                     ),

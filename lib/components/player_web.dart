@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
+import '../l10n/app_localizations.dart';
 import 'common_video_player.dart' show CommonEpisode;
 
 // Web-only fullscreen player using native video_player
@@ -117,9 +118,8 @@ class _WebFullscreenPlayerState extends State<WebFullscreenPlayer> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _errorMessage = _isHlsUrl(url)
-            ? 'This browser may not support HLS playback for this video.'
-            : 'Failed to load video.';
+        final l10n = AppLocalizations.of(context);
+        _errorMessage = _isHlsUrl(url) ? l10n.hlsUnsupported : l10n.loadVideoFailed;
       });
     }
   }
@@ -184,11 +184,13 @@ class _WebFullscreenPlayerState extends State<WebFullscreenPlayer> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     if (_currentVideoUrl.isEmpty) {
       return Container(
         color: Colors.black,
-        child: const Center(
-          child: Text('No video URL', style: TextStyle(color: Colors.white)),
+        child: Center(
+          child: Text(l10n.noVideoUrl,
+              style: const TextStyle(color: Colors.white)),
         ),
       );
     }
@@ -198,7 +200,7 @@ class _WebFullscreenPlayerState extends State<WebFullscreenPlayer> {
         color: Colors.black,
         child: Center(
           child: Text(
-            _errorMessage ?? 'Failed to load video',
+            _errorMessage ?? l10n.loadVideoFailed,
             textAlign: TextAlign.center,
             style: const TextStyle(color: Colors.white),
           ),
@@ -253,15 +255,15 @@ class _WebFullscreenPlayerState extends State<WebFullscreenPlayer> {
           if (_isLocked)
             Container(
               color: Colors.black87,
-              child: const Center(
+              child: Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.lock, color: Colors.white, size: 64),
-                    SizedBox(height: 16),
+                    const Icon(Icons.lock, color: Colors.white, size: 64),
+                    const SizedBox(height: 16),
                     Text(
-                      'VIP Content',
-                      style: TextStyle(color: Colors.white, fontSize: 18),
+                      l10n.playerVipContent,
+                      style: const TextStyle(color: Colors.white, fontSize: 18),
                     ),
                   ],
                 ),

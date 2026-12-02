@@ -38,6 +38,7 @@ import '../../features/recommend/models/drama_list_type.dart';
 import '../../features/recommend/pages/recommend_tab.dart';
 import '../../features/home/pages/drama_list_page.dart';
 import '../../features/search/pages/search_page.dart';
+import '../../l10n/app_localizations.dart';
 
 /// ============================================================================
 /// 路由配置文件
@@ -641,11 +642,14 @@ final routerProvider = Provider<GoRouter>((ref) {
 
     /// 路由错误处理
     /// 【功能】当路由不存在时显示错误页面
-    errorBuilder: (context, state) => Scaffold(
-      body: Center(
-        child: Text(state.error?.toString() ?? 'Page not found'),
-      ),
-    ),
+    errorBuilder: (context, state) {
+      final l10n = AppLocalizations.of(context);
+      return Scaffold(
+        body: Center(
+          child: Text(state.error?.toString() ?? l10n.pageNotFound),
+        ),
+      );
+    },
   );
 });
 ///

@@ -30,7 +30,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get explore => 'استكشف';
 
   @override
-  String get library => 'Library';
+  String get library => 'المكتبة';
 
   @override
   String get profile => 'حسابي';
@@ -39,61 +39,61 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settings => 'الإعدادات';
 
   @override
-  String get search => 'Search';
+  String get search => 'بحث';
 
   @override
-  String get searchHint => 'Search dramas...';
+  String get searchHint => 'ابحث عن المسلسلات...';
 
   @override
-  String get login => 'Login';
+  String get login => 'تسجيل الدخول';
 
   @override
-  String get register => 'Register';
+  String get register => 'إنشاء حساب';
 
   @override
-  String get logout => 'Logout';
+  String get logout => 'تسجيل الخروج';
 
   @override
-  String get logoutConfirm => 'Are you sure you want to logout?';
+  String get logoutConfirm => 'هل أنت متأكد أنك تريد تسجيل الخروج؟';
 
   @override
-  String get email => 'Email';
+  String get email => 'البريد الإلكتروني';
 
   @override
-  String get password => 'Password';
+  String get password => 'كلمة المرور';
 
   @override
-  String get confirmPassword => 'Confirm Password';
+  String get confirmPassword => 'تأكيد كلمة المرور';
 
   @override
-  String get forgotPassword => 'Forgot Password?';
+  String get forgotPassword => 'نسيت كلمة المرور؟';
 
   @override
-  String get welcomeBack => 'Welcome Back';
+  String get welcomeBack => 'مرحباً بعودتك';
 
   @override
-  String get createAccount => 'Create Account';
+  String get createAccount => 'إنشاء حساب';
 
   @override
-  String get continueAsGuest => 'Continue as Guest';
+  String get continueAsGuest => 'المتابعة كضيف';
 
   @override
   String get continueWatching => 'مواصلة المشاهدة';
 
   @override
-  String get trending => 'Trending';
+  String get trending => 'الأكثر رواجاً';
 
   @override
-  String get newReleases => 'New Releases';
+  String get newReleases => 'إصدارات جديدة';
 
   @override
   String get recommended => 'موصى به';
 
   @override
-  String get categories => 'Categories';
+  String get categories => 'الفئات';
 
   @override
-  String get drama => 'Drama';
+  String get drama => 'مسلسل';
 
   @override
   String get episode => 'حلقة';
@@ -102,25 +102,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get episodes => 'الحلقات';
 
   @override
-  String get play => 'Play';
+  String get play => 'تشغيل';
 
   @override
-  String get pause => 'Pause';
+  String get pause => 'إيقاف مؤقت';
 
   @override
-  String get resume => 'Resume';
+  String get resume => 'متابعة';
 
   @override
-  String get season => 'Season';
+  String get season => 'موسم';
 
   @override
-  String get seasons => 'Seasons';
+  String get seasons => 'المواسم';
 
   @override
-  String get rating => 'Rating';
+  String get rating => 'التقييم';
 
   @override
-  String get reviews => 'Reviews';
+  String get reviews => 'المراجعات';
 
   @override
   String get topRecommend => 'أفضل التوصيات';
@@ -138,7 +138,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viewAll => 'عرض الكل';
 
   @override
-  String get seeMore => 'See More';
+  String get seeMore => 'عرض المزيد';
 
   @override
   String get favorites => 'المفضلة';
@@ -147,31 +147,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get watchHistory => 'سجل المشاهدة';
 
   @override
-  String get downloads => 'Downloads';
+  String get downloads => 'التنزيلات';
 
   @override
   String get notifications => 'الإشعارات';
 
   @override
-  String get language => 'Language';
+  String get language => 'اللغة';
 
   @override
-  String get darkMode => 'Dark Mode';
+  String get darkMode => 'الوضع الداكن';
 
   @override
-  String get lightMode => 'Light Mode';
+  String get lightMode => 'الوضع الفاتح';
 
   @override
-  String get subscription => 'Subscription';
+  String get subscription => 'الاشتراك';
 
   @override
-  String get premium => 'Premium';
+  String get premium => 'مميز';
 
   @override
-  String get buyCoins => 'Buy Coins';
+  String get buyCoins => 'شراء العملات';
 
   @override
-  String get paymentMethod => 'Payment Method';
+  String get paymentMethod => 'طريقة الدفع';
 
   @override
   String get vipMembership => 'عضوية VIP';
@@ -189,40 +189,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activate => 'تفعيل';
 
   @override
-  String get monthly => 'شهري';
-
-  @override
-  String get yearly => 'سنوي';
-
-  @override
   String get games => 'ألعاب';
 
   @override
-  String get loading => 'Loading...';
+  String get loading => 'جاري التحميل...';
 
   @override
-  String get error => 'Error';
+  String get error => 'خطأ';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'إعادة المحاولة';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'إلغاء';
 
   @override
-  String get confirm => 'Confirm';
+  String get confirm => 'تأكيد';
 
   @override
-  String get save => 'Save';
+  String get save => 'حفظ';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'حذف';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'تعديل';
 
   @override
-  String get share => 'Share';
+  String get share => 'مشاركة';
 
   @override
   String get like => 'إعجاب';
@@ -234,13 +228,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get watch => 'مشاهدة';
 
   @override
-  String get noResults => 'No results found';
+  String get noResults => 'لا توجد نتائج';
 
   @override
-  String get networkError => 'Network error. Please check your connection.';
+  String get networkError => 'خطأ في الشبكة. يرجى التحقق من اتصالك.';
 
   @override
-  String get unknownError => 'An unknown error occurred';
+  String get unknownError => 'حدث خطأ غير معروف';
 
   @override
   String get today => 'اليوم';
@@ -257,75 +251,74 @@ class AppLocalizationsAr extends AppLocalizations {
   String get unknown => 'غير معروف';
 
   @override
-  String get requiredField => 'This field is required';
+  String get requiredField => 'هذا الحقل مطلوب';
 
   @override
-  String get invalidEmail => 'Please enter a valid email';
+  String get invalidEmail => 'يرجى إدخال بريد إلكتروني صحيح';
 
   @override
-  String get passwordTooShort => 'Password must be at least 6 characters';
+  String get passwordTooShort => 'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل';
 
   @override
-  String get passwordsDoNotMatch => 'Passwords do not match';
+  String get passwordsDoNotMatch => 'كلمتا المرور غير متطابقتين';
 
   @override
-  String get underDevelopment => 'Under Development';
+  String get underDevelopment => 'قيد التطوير';
 
   @override
-  String get comingSoon => 'Coming soon, stay tuned!';
+  String get comingSoon => 'قريباً، ترقبوا!';
 
   @override
   String get noDataAvailableAtTheMoment =>
       'لا توجد بيانات متاحة في الوقت الراهن';
 
   @override
-  String get editProfile => 'Edit Profile';
+  String get editProfile => 'تعديل الملف الشخصي';
 
   @override
-  String get nickname => 'Nickname';
+  String get nickname => 'اللقب';
 
   @override
-  String get feedback => 'Feedback & Suggestions';
+  String get feedback => 'الملاحظات والاقتراحات';
 
   @override
-  String get aboutUs => 'About Us';
+  String get aboutUs => 'حول التطبيق';
 
   @override
-  String get loginToAccess => 'Login to Access Your Profile';
+  String get loginToAccess => 'سجّل الدخول للوصول إلى ملفك الشخصي';
 
   @override
   String get loginDescription =>
-      'Sign in to view your profile, favorites, and more';
+      'سجّل الدخول لعرض ملفك الشخصي والمفضلة والمزيد';
 
   @override
-  String get loginNow => 'Login Now';
+  String get loginNow => 'سجّل الدخول الآن';
 
   @override
-  String get clearHistory => 'Clear History';
+  String get clearHistory => 'مسح السجل';
 
   @override
-  String get clearHistoryConfirm =>
-      'Are you sure you want to clear all watch history?';
+  String get clearHistoryConfirm => 'هل أنت متأكد من مسح كامل سجل المشاهدة؟';
 
   @override
-  String get noHistory => 'No watch history yet';
+  String get noHistory => 'لا يوجد سجل مشاهدة بعد';
 
   @override
-  String get removeFromFavorites => 'Remove from Favorites';
+  String get removeFromFavorites => 'إزالة من المفضلة';
 
   @override
   String get removeFromFavoritesConfirm =>
-      'Are you sure you want to remove this from favorites?';
+      'هل أنت متأكد من إزالة هذا من المفضلة؟';
 
   @override
-  String get removedFromFavorites => 'Removed from favorites';
+  String get removedFromFavorites => 'تمت الإزالة من المفضلة';
 
   @override
-  String get noFavorites => 'No favorites yet';
+  String get noFavorites => 'لا توجد مفضلة بعد';
 
   @override
   String get addFavoritesHint =>
-      'Tap the heart icon on dramas to add them here';
+      'اضغط على أيقونة القلب في المسلسلات لإضافتها هنا';
 
   @override
   String get appDescription =>
@@ -341,13 +334,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get contactUs => 'اتصل بنا';
 
   @override
-  String get rateApp => 'Rate Our App';
+  String get rateApp => 'تقييم التطبيق';
 
   @override
   String get followUs => 'تابعنا';
 
   @override
-  String get openVip => 'Open VIP';
+  String get openVip => 'فتح VIP';
 
   @override
   String get userAgreement => 'اتفاقية المستخدم';
@@ -382,11 +375,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get versionNumber => 'رقم الإصدار';
 
   @override
-  String get copyrightLabel =>
-      'حقوق النشر: النص مرخص بموجب ترخيص مكتب الكحول والتبغ';
+  String get copyrightLabel => 'حقوق النشر:';
 
   @override
-  String get copyrightLicense => 'والأسلحة النارية والمتفجرات.';
+  String get copyrightLicense => 'النص مرخص بموجب ترخيص OFL.';
 
   @override
   String get copyrightNotice =>
@@ -767,10 +759,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recommend => 'موصى به';
 
   @override
-  String get hot => 'Hot';
+  String get hot => 'الأكثر مشاهدة';
 
   @override
-  String get all => 'All';
+  String get all => 'الكل';
 
   @override
   String get renewal => 'تجديد';
@@ -1083,7 +1075,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get playbackProblem => 'مشكلة في التشغيل';
 
   @override
-  String get copyrightConcern => 'concern حقوق النشر';
+  String get copyrightConcern => 'مشكلة تتعلق بحقوق النشر';
 
   @override
   String get other => 'أخرى';
@@ -1329,6 +1321,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quarterly => 'ربع سنوي';
 
   @override
+  String get monthly => 'شهري';
+
+  @override
+  String get yearly => 'سنوي';
+
+  @override
   String get unlockClarityLevel => 'فتح مستوى الوضوح';
 
   @override
@@ -1342,4 +1340,195 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get haiPayPayment => 'دفع HaiPay';
+
+  @override
+  String loginToBrand(String brand) {
+    return 'تسجيل الدخول إلى $brand';
+  }
+
+  @override
+  String get useEmail => 'استخدم البريد الإلكتروني';
+
+  @override
+  String get loginFacebook => 'المتابعة مع Facebook';
+
+  @override
+  String get loginTiktok => 'المتابعة مع TikTok';
+
+  @override
+  String get signingIn => 'جارٍ تسجيل الدخول...';
+
+  @override
+  String get loginSuccess => 'تم تسجيل الدخول بنجاح!';
+
+  @override
+  String get loginFailed => 'فشل تسجيل الدخول. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get autoLogin => 'تسجيل دخول تلقائي (تنتهي صلاحيته بعد 30 يوماً)';
+
+  @override
+  String get enterEmail => 'أدخل البريد الإلكتروني';
+
+  @override
+  String get enterPassword => 'أدخل كلمة المرور';
+
+  @override
+  String get enterVerificationCode => 'أدخل رمز التحقق';
+
+  @override
+  String get getVerificationCode => 'احصل على رمز التحقق';
+
+  @override
+  String get agreeToTerms => 'لقد قرأت وأوافق على';
+
+  @override
+  String get registrationFailed => 'فشل التسجيل';
+
+  @override
+  String get registrationLoginFailed =>
+      'تم التسجيل بنجاح، لكن تسجيل الدخول فشل';
+
+  @override
+  String get failedToSendCode => 'فشل إرسال الرمز';
+
+  @override
+  String get verificationFailed => 'فشل التحقق';
+
+  @override
+  String get resend => 'إعادة الإرسال';
+
+  @override
+  String get photoSetting => 'إعداد الصورة';
+
+  @override
+  String get avatarLoadFailed => 'فشل تحميل الصور الرمزية';
+
+  @override
+  String get avatarUpdateFailed => 'فشل تحديث الصورة الرمزية';
+
+  @override
+  String get noAvatarsAvailable => 'لا توجد صور رمزية متاحة';
+
+  @override
+  String get forgotPasswordHint =>
+      'أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة التعيين.';
+
+  @override
+  String forgotPasswordSentHint(String email) {
+    return 'أرسلنا رابط إعادة تعيين كلمة المرور إلى $email. يرجى التحقق من بريدك الوارد.';
+  }
+
+  @override
+  String get signInCancelled => 'تم إلغاء تسجيل الدخول من قبل المستخدم';
+
+  @override
+  String get loadingPaymentPage => 'جارٍ تحميل صفحة الدفع...';
+
+  @override
+  String get openPaymentPage => 'فتح صفحة الدفع';
+
+  @override
+  String get openPaymentPageHint =>
+      'لا يمكن عرض صفحة الدفع داخل التطبيق. اضغط على الزر أدناه لفتحها في علامة تبويب جديدة في المتصفح، ثم عد إلى هنا. سنكتشف تلقائياً اكتمال الدفع.';
+
+  @override
+  String openPaymentPageFailed(String url) {
+    return 'تعذر فتح صفحة الدفع تلقائياً. يرجى نسخ هذا الرابط يدوياً:\n$url';
+  }
+
+  @override
+  String get checkPaymentStatusNow => 'التحقق من حالة الدفع الآن';
+
+  @override
+  String get paymentNotCompleted =>
+      'لم يكتمل الدفع بعد. يرجى إكمال الدفع أولاً.';
+
+  @override
+  String get retryPaymentCheck => 'إعادة التحقق من الدفع';
+
+  @override
+  String get exitPaymentTitle => 'الخروج من الدفع؟';
+
+  @override
+  String get exitPaymentMessage =>
+      'هل أنت متأكد من الخروج؟ إذا كنت قد أكملت الدفع بالفعل، يرجى الانتظار قليلاً لتأكيده.';
+
+  @override
+  String get stay => 'البقاء';
+
+  @override
+  String get exit => 'خروج';
+
+  @override
+  String get popularityHotList => 'قائمة الأكثر رواجاً';
+
+  @override
+  String get translatedSeries => 'مسلسلات مترجمة';
+
+  @override
+  String get watchNow => 'شاهد الآن';
+
+  @override
+  String get favorite => 'مفضلة';
+
+  @override
+  String get fav => 'مفضلة';
+
+  @override
+  String get maybeLater => 'لاحقاً';
+
+  @override
+  String get gameDownloadRequired =>
+      'تتطلب هذه اللعبة التنزيل. يرجى التنزيل والتثبيت للتشغيل.';
+
+  @override
+  String get noMoreGames => 'لا توجد المزيد من الألعاب';
+
+  @override
+  String get view => 'عرض';
+
+  @override
+  String get hlsUnsupported =>
+      'قد لا يدعم هذا المتصفح تشغيل صيغة HLS لهذا الفيديو.';
+
+  @override
+  String get noVideoUrl => 'لا يوجد رابط فيديو';
+
+  @override
+  String get videoUrlUnavailable => 'رابط الفيديو غير متاح';
+
+  @override
+  String get playbackFailed => 'فشل التشغيل';
+
+  @override
+  String get purchaseVip => 'شراء VIP';
+
+  @override
+  String get adLoading => 'جارٍ تحميل الإعلان، يرجى المحاولة بعد قليل';
+
+  @override
+  String get promotions => 'العروض';
+
+  @override
+  String get essentialPushHint =>
+      'احصل على الإشعارات والتنبيهات المهمة والمزيد.';
+
+  @override
+  String get promotionsHint =>
+      'احصل على تحديثات الإصدارات الجديدة والفعاليات والمزيد.';
+
+  @override
+  String get shareTo => 'مشاركة مع';
+
+  @override
+  String get and => 'و';
+
+  @override
+  String doNotHaveBrandAccount(String brand) {
+    return 'ليس لديك حساب $brand؟';
+  }
+
+  @override
+  String get noPaymentMethods => 'لا توجد طرق دفع متاحة لهذا الإصدار.';
 }

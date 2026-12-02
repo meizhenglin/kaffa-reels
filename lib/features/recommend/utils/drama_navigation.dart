@@ -81,7 +81,7 @@ Future<void> showVipAccessDeniedDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: Text(isLogin ? 'Cancel' : 'Maybe Later'),
+          child: Text(isLogin ? l10n.cancel : l10n.maybeLater),
         ),
         ElevatedButton(
           onPressed: () {

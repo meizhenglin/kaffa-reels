@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../features/recommend/models/video_info.dart';
 import '../../services/share_service.dart';
 
@@ -50,6 +51,7 @@ class ShareContent {
 /// 显示分享平台选择 sheet，命中后调用 [ShareService.share]。
 /// 返回用户最终选择的平台 id，未选则返回 null。
 Future<String?> showShareSheet(BuildContext context, ShareContent content) async {
+  final l10n = AppLocalizations.of(context);
   final platform = await showModalBottomSheet<String>(
     context: context,
     backgroundColor: Colors.transparent,
@@ -74,11 +76,11 @@ Future<String?> showShareSheet(BuildContext context, ShareContent content) async
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
                 child: Text(
-                  'Share to',
-                  style: TextStyle(
+                  l10n.shareTo,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 16,
                     fontWeight: FontWeight.w600,

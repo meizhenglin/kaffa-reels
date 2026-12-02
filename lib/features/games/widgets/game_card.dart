@@ -118,7 +118,7 @@ class GameDetailCard extends ConsumerWidget {
           foregroundColor: Colors.white,
           visualDensity: VisualDensity.compact,
         ),
-        child: const Text('Go play'),
+        child: Text(l10n.playNow),
       ),
     );
   }
@@ -327,12 +327,13 @@ class GameLoadMoreIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     if (!hasMore) {
-      return const Padding(
-        padding: EdgeInsets.all(16),
+      return Padding(
+        padding: const EdgeInsets.all(16),
         child: Text(
-          'No more games',
-          style: TextStyle(
+          l10n.noMoreGames,
+          style: const TextStyle(
             color: Colors.grey,
             fontSize: 12,
           ),

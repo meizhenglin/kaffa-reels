@@ -79,7 +79,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Enter your email and we will send you a reset link.',
+            l10n.forgotPasswordHint,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Theme.of(context)
                       .colorScheme
@@ -151,8 +151,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
         ),
         const SizedBox(height: 12),
         Text(
-          'We sent a password reset link to ${_emailController.text.trim()}. '
-          'Please check your inbox.',
+          l10n.forgotPasswordSentHint(_emailController.text.trim()),
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodyMedium,
         ),

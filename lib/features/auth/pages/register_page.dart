@@ -45,6 +45,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   final _passwordFormKey = GlobalKey<FormState>();
 
   Future<void> _confirmPassword() async {
+    final l10n = AppLocalizations.of(context);
     if (!_passwordFormKey.currentState!.validate()) return;
     if (!_agreePolicy) {
       _policyShakeKey.currentState?.shake();
@@ -79,7 +80,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
         final errorMsg = ref.read(authProvider).errorMessage;
         AppSnackBar.show(
           context,
-          message: errorMsg ?? 'Registration succeeded, but login failed',
+          message: errorMsg ?? l10n.registrationLoginFailed,
         );
         return;
       }
@@ -126,7 +127,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       ).go('/auth/photo-setting', extra: registrationContext);
     } else {
       final errorMsg = ref.read(authProvider).errorMessage;
-      AppSnackBar.show(context, message: errorMsg ?? 'Registration failed');
+      AppSnackBar.show(context, message: errorMsg ?? l10n.registrationFailed);
     }
   }
 
@@ -161,6 +162,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   }
 
   Future<void> _sendCode() async {
+    final l10n = AppLocalizations.of(context);
     if (!_emailFormKey.currentState!.validate()) return;
     if (!_agreePolicy) {
       _policyShakeKey.currentState?.shake();
@@ -187,12 +189,13 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       setState(() => _isLoading = false);
       AppSnackBar.show(
         context,
-        message: result.message ?? 'Failed to send code',
+        message: result.message ?? l10n.failedToSendCode,
       );
     }
   }
 
   Future<void> _confirm() async {
+    final l10n = AppLocalizations.of(context);
     if (!_formKey.currentState!.validate()) return;
     if (!_agreePolicy) {
       _policyShakeKey.currentState?.shake();
@@ -218,7 +221,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       setState(() => _isLoading = false);
       AppSnackBar.show(
         context,
-        message: result.message ?? 'Verification failed',
+        message: result.message ?? l10n.verificationFailed,
       );
     }
   }
@@ -268,11 +271,11 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                           minHeight: 20,
                         ),
                       ),
-                      const Expanded(
+                      Expanded(
                         child: Center(
                           child: Text(
-                            'Create Account',
-                            style: TextStyle(
+                            l10n.createAccount,
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 18,
                               fontWeight: FontWeight.w500,
@@ -391,10 +394,10 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                                   ),
                                   borderRadius: BorderRadius.circular(30),
                                 ),
-                                child: const Center(
+                                child: Center(
                                   child: Text(
-                                    'Obtain Verification code',
-                                    style: TextStyle(
+                                    l10n.getVerificationCode,
+                                    style: const TextStyle(
                                       color: Colors.white,
                                       fontSize: 15,
                                       fontWeight: FontWeight.w600,
@@ -431,9 +434,9 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                                             ),
                                           ),
                                         )
-                                      : const Text(
-                                          'Confirm',
-                                          style: TextStyle(
+                                      : Text(
+                                          l10n.common_confirm,
+                                          style: const TextStyle(
                                             color: Colors.white,
                                             fontSize: 15,
                                             fontWeight: FontWeight.w600,
@@ -455,13 +458,13 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                         children: [
                           _PasswordInput(
                             controller: _passwordController,
-                            hintText: 'Enter Password',
+                            hintText: l10n.enterPassword,
                             validator: (v) {
                               if (v == null || v.isEmpty) {
                                 return l10n.requiredField;
                               }
                               if (v.length < 6) {
-                                return 'Minimum 6 characters';
+                                return l10n.passwordTooShort;
                               }
                               return null;
                             },
@@ -469,13 +472,13 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                           const SizedBox(height: 15),
                           _PasswordInput(
                             controller: _confirmPasswordController,
-                            hintText: 'Re-enter New Password',
+                            hintText: l10n.register_confirmPassword,
                             validator: (v) {
                               if (v == null || v.isEmpty) {
                                 return l10n.requiredField;
                               }
                               if (v != _passwordController.text) {
-                                return 'Passwords do not match';
+                                return l10n.passwordsDoNotMatch;
                               }
                               return null;
                             },
@@ -506,9 +509,9 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                                           ),
                                         ),
                                       )
-                                    : const Text(
-                                        'Confirm',
-                                        style: TextStyle(
+                                    : Text(
+                                        l10n.common_confirm,
+                                        style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 15,
                                           fontWeight: FontWeight.w600,
@@ -552,6 +555,7 @@ class _EmailInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return TextFormField(
       controller: controller,
       enabled: enabled,
@@ -561,7 +565,7 @@ class _EmailInput extends StatelessWidget {
       cursorColor: const Color(0xFFFFFFFF),
       style: const TextStyle(color: Colors.white, fontSize: 15),
       decoration: InputDecoration(
-        hintText: 'Enter E-Mail',
+        hintText: l10n.enterEmail,
         hintStyle: const TextStyle(
           color: Color(0xFF999999),
           fontSize: 15,
@@ -623,6 +627,7 @@ class _CodeInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return TextFormField(
       controller: controller,
       enabled: enabled,
@@ -631,7 +636,7 @@ class _CodeInput extends StatelessWidget {
       cursorColor: const Color(0xFFFFFFFF),
       style: const TextStyle(color: Colors.white, fontSize: 15),
       decoration: InputDecoration(
-        hintText: 'Enter Verification Code',
+        hintText: l10n.enterVerificationCode,
         hintStyle: const TextStyle(
           color: Color(0xFF999999),
           fontSize: 15,
@@ -800,6 +805,7 @@ class _PolicyCheckboxState extends State<_PolicyCheckbox>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
@@ -830,7 +836,7 @@ class _PolicyCheckboxState extends State<_PolicyCheckbox>
             Flexible(
               child: RichText(
                 text: TextSpan(
-                  text: 'I have read and agree ',
+                  text: '${l10n.agreeToTerms} ',
                   style: const TextStyle(
                     color: Color(0xFF999999),
                     fontSize: 13,
@@ -838,7 +844,7 @@ class _PolicyCheckboxState extends State<_PolicyCheckbox>
                   ),
                   children: [
                     TextSpan(
-                      text: 'User Agreement',
+                      text: l10n.userAgreement,
                       style: const TextStyle(
                         color: Color(0xFF8F4EFF),
                         fontSize: 13,
@@ -847,8 +853,8 @@ class _PolicyCheckboxState extends State<_PolicyCheckbox>
                       recognizer: TapGestureRecognizer()
                         ..onTap = () => context.push('/auth/user-agreement'),
                     ),
-                    const TextSpan(
-                      text: ' And ',
+                    TextSpan(
+                      text: ' ${l10n.and} ',
                       style: TextStyle(
                         color: Color(0xFF999999),
                         fontSize: 13,
@@ -856,7 +862,7 @@ class _PolicyCheckboxState extends State<_PolicyCheckbox>
                       ),
                     ),
                     TextSpan(
-                      text: 'Privacy Policy',
+                      text: l10n.privacyPolicy,
                       style: const TextStyle(
                         color: Color(0xFF8F4EFF),
                         fontSize: 13,

@@ -19,6 +19,10 @@ class WebNativeExitDialog {
   /// Shows the dialog. [onStay] / [onExit] are called when the user
   /// taps one of the buttons. Both must be safe to invoke once.
   static void show({
+    required String titleText,
+    required String messageText,
+    required String stayText,
+    required String exitText,
     required VoidCallback onStay,
     required VoidCallback onExit,
   }) {
@@ -49,16 +53,14 @@ class WebNativeExitDialog {
       ..style.color = '#FFFFFF';
 
     final title = html.HeadingElement.h2()
-      ..text = 'Exit Payment?'
+      ..text = titleText
       ..style.margin = '0 0 12px 0'
       ..style.fontSize = '18px'
       ..style.fontWeight = '600'
       ..style.textAlign = 'center';
 
     final body = html.ParagraphElement()
-      ..text =
-          'Are you sure you want to exit? If you have already completed '
-          'payment, please wait a moment for confirmation.'
+      ..text = messageText
       ..style.margin = '0 0 20px 0'
       ..style.fontSize = '14px'
       ..style.lineHeight = '1.4'
@@ -71,7 +73,7 @@ class WebNativeExitDialog {
       ..style.gap = '8px';
 
     final stayBtn = html.ButtonElement()
-      ..text = 'Stay'
+      ..text = stayText
       ..style.padding = '10px 18px'
       ..style.background = 'transparent'
       ..style.color = 'rgba(255, 255, 255, 0.7)'
@@ -85,7 +87,7 @@ class WebNativeExitDialog {
     });
 
     final exitBtn = html.ButtonElement()
-      ..text = 'Exit'
+      ..text = exitText
       ..style.padding = '10px 22px'
       ..style.background = '#7C5CFF'
       ..style.color = '#FFFFFF'

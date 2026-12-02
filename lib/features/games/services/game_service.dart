@@ -74,9 +74,7 @@ class GameService {
             Text(gameName),
           ],
         ),
-        content: const Text(
-          'This game requires download. Please download and install to play.',
-        ),
+        content: Text(l10n.gameDownloadRequired),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -90,7 +88,7 @@ class GameService {
               }
             },
             icon: const Icon(Icons.download),
-            label: const Text('Download'),
+            label: Text(l10n.downloadFeature),
           ),
         ],
       ),

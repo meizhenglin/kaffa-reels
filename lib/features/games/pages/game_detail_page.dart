@@ -1028,6 +1028,7 @@ class _GameDetailPageState extends ConsumerState<GameDetailPage> {
   }
 
   Widget _buildRewardAppInfo(GameDetail game) {
+    final l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
@@ -1085,7 +1086,7 @@ class _GameDetailPageState extends ConsumerState<GameDetailPage> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  game.description ?? 'Short drama series',
+                  game.description ?? l10n.shortDramaSeries,
                   style: const TextStyle(
                     fontSize: 12,
                     color: Color(0xFF777777),
@@ -1101,9 +1102,9 @@ class _GameDetailPageState extends ConsumerState<GameDetailPage> {
                       errorBuilder: (_, __, ___) => const SizedBox.shrink(),
                     ),
                     const SizedBox(width: 4),
-                    const Text(
-                      'Verified by Play Protect',
-                      style: TextStyle(
+                    Text(
+                      l10n.verifiedByPlayProtect,
+                      style: const TextStyle(
                         fontSize: 10,
                         color: Color(0xFF333333),
                       ),

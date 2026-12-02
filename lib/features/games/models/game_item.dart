@@ -77,13 +77,6 @@ class GameItem extends Equatable {
     return false;
   }
 
-  /// 获取点击动作描述
-  String get actionText {
-    if (isAppGame) return 'Download';
-    if (isH5Game) return 'Play';
-    return 'View';
-  }
-
   @override
   List<Object?> get props => [
         id,

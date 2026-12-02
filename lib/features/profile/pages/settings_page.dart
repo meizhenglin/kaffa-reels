@@ -280,7 +280,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     if (!(auth.user?.isTourist ?? true)) ...[
                       // Delete account
                       _SettingsItem(
-                        title: 'Delete account',
+                        title: l10n.deleteAccount,
                         trailing: const _ArrowIcon(),
                         onTap: () {
                           Navigator.push(
@@ -315,8 +315,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                         child: Center(
                           child: Text(
                             auth.user != null && auth.user!.isTourist
-                                ? 'Login Now'
-                                : 'Log out',
+                                ? l10n.loginNow
+                                : l10n.logout,
                             style: const TextStyle(
                               color: Color(0xFFFFFFFF),
                               fontSize: 15,

@@ -88,7 +88,7 @@ class VipPaywallOverlay extends StatelessWidget {
 
             // 标题
             Text(
-              title ?? 'VIP Content',
+              title ?? AppLocalizations.of(context).playerVipContent,
               style: theme.textTheme.headlineSmall?.copyWith(
                 color: Colors.white,
                 fontWeight: FontWeight.bold,

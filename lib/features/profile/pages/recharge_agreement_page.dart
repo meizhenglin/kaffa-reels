@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../components/rtl_back_button.dart';
 import '../../../app/widgets/gradient_scaffold.dart';
+import '../../../l10n/app_localizations.dart';
 
 class RechargeAgreementPage extends StatelessWidget {
   const RechargeAgreementPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return GradientScaffold(
       body: SafeArea(
         child: Column(
@@ -20,11 +22,11 @@ class RechargeAgreementPage extends StatelessWidget {
                     onPressed: () => context.pop(),
                     color: Colors.white,
                   ),
-                  const Expanded(
+                  Expanded(
                     child: Center(
                       child: Text(
-                        'User Recharge Agreement',
-                        style: TextStyle(
+                        l10n.userRechargeAgreement,
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
@@ -42,12 +44,12 @@ class RechargeAgreementPage extends StatelessWidget {
                 ],
               ),
             ),
-            const Expanded(
+            Expanded(
               child: SingleChildScrollView(
-                padding: EdgeInsets.all(20),
+                padding: const EdgeInsets.all(20),
                 child: Text(
-                  'Recharge Agreement content goes here...',
-                  style: TextStyle(color: Colors.white, fontSize: 14),
+                  l10n.rechargeAgreementContent,
+                  style: const TextStyle(color: Colors.white, fontSize: 14),
                 ),
               ),
             ),

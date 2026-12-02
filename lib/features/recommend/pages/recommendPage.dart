@@ -94,6 +94,7 @@ class _ErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Container(
       color: Colors.black,
       alignment: Alignment.center,
@@ -103,11 +104,11 @@ class _ErrorView extends StatelessWidget {
           const Icon(Icons.error_outline, color: Colors.white54, size: 48),
           const SizedBox(height: 16),
           Text(
-            message ?? 'Failed to load videos',
+            message ?? l10n.loadVideoFailed,
             style: const TextStyle(color: Colors.white54),
           ),
           const SizedBox(height: 16),
-          ElevatedButton(onPressed: onRetry, child: const Text('Retry')),
+          ElevatedButton(onPressed: onRetry, child: Text(l10n.retry)),
         ],
       ),
     );

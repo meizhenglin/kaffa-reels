@@ -7,6 +7,10 @@ class WebNativeExitDialog {
   static bool get isShowing => false;
 
   static void show({
+    required String titleText,
+    required String messageText,
+    required String stayText,
+    required String exitText,
     required void Function() onStay,
     required void Function() onExit,
   }) {

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../recommend/models/video_info.dart';
 import 'hls_prefetch.dart';
 import 'playback_buffer_guard.dart';
@@ -530,7 +531,7 @@ class ShortVideoItemState extends State<ShortVideoItem> {
     if (!(_playbackRequested || widget.autoPlay)) return;
     if (_errorRestarts >= 3) {
       if (mounted) {
-        setState(() => _lastError ??= 'playback failed');
+        setState(() => _lastError ??= AppLocalizations.of(context).playbackFailed);
       }
       return;
     }

@@ -62,8 +62,6 @@
   "vipSubtitle": "Unlock all series with one tap",
   "subscribe": "Subscribe",
   "activate": "Activate",
-  "monthly": "Monthly",
-  "yearly": "Yearly",
   "games": "Games",
   "loading": "Loading...",
   "error": "Error",
@@ -509,5 +507,86 @@
   "shortDramaSeries": "Short drama series",
   "content": "Content",
   "noEpisodesAvailable": "No episodes available",
-  "haiPayPayment": "HaiPay Payment"
+  "haiPayPayment": "HaiPay Payment",
+
+  "loginToBrand": "Log in to {brand}",
+  "@loginToBrand": {
+    "placeholders": {
+      "brand": {"type": "String"}
+    }
+  },
+  "useEmail": "Use E-Mail",
+  "loginFacebook": "Continue with Facebook",
+  "loginTiktok": "Continue with TikTok",
+  "signingIn": "Signing in...",
+  "loginSuccess": "Login Successful!",
+  "loginFailed": "Login failed. Please try again.",
+  "autoLogin": "Auto log (expires after 30 days)",
+  "enterEmail": "Enter E-Mail",
+  "enterPassword": "Enter Password",
+  "enterVerificationCode": "Enter Verification Code",
+  "getVerificationCode": "Obtain Verification code",
+  "agreeToTerms": "I have read and agree",
+  "registrationFailed": "Registration failed",
+  "registrationLoginFailed": "Registration succeeded, but login failed",
+  "failedToSendCode": "Failed to send code",
+  "verificationFailed": "Verification failed",
+  "resend": "Resend",
+  "photoSetting": "Photo Setting",
+  "avatarLoadFailed": "Failed to load avatars",
+  "avatarUpdateFailed": "Failed to update avatar",
+  "noAvatarsAvailable": "No avatars available",
+  "forgotPasswordHint": "Enter your email and we will send you a reset link.",
+  "forgotPasswordSentHint": "We sent a password reset link to {email}. Please check your inbox.",
+  "@forgotPasswordSentHint": {
+    "placeholders": {
+      "email": {"type": "String"}
+    }
+  },
+  "signInCancelled": "Sign in cancelled by user",
+
+  "loadingPaymentPage": "Loading payment page...",
+  "openPaymentPage": "Open payment page",
+  "openPaymentPageHint": "This payment page cannot be shown inside the app. Tap the button below to open it in a new browser tab, then return here. We will auto-detect when payment is complete.",
+  "openPaymentPageFailed": "Could not open the payment page automatically. Please copy this link manually:\n{url}",
+  "@openPaymentPageFailed": {
+    "placeholders": {
+      "url": {"type": "String"}
+    }
+  },
+  "checkPaymentStatusNow": "Check payment status now",
+  "paymentNotCompleted": "Payment not completed yet. Please complete payment first.",
+  "retryPaymentCheck": "Retry payment check",
+  "exitPaymentTitle": "Exit Payment?",
+  "exitPaymentMessage": "Are you sure you want to exit? If you have already completed payment, please wait a moment for confirmation.",
+  "stay": "Stay",
+  "exit": "Exit",
+
+  "popularityHotList": "Popularity Hot List",
+  "translatedSeries": "Translated Series",
+  "watchNow": "Watch Now",
+  "favorite": "Favorite",
+  "fav": "Fav",
+  "maybeLater": "Maybe Later",
+  "gameDownloadRequired": "This game requires download. Please download and install to play.",
+  "noMoreGames": "No more games",
+  "view": "View",
+  "hlsUnsupported": "This browser may not support HLS playback for this video.",
+  "noVideoUrl": "No video URL",
+  "videoUrlUnavailable": "Video URL unavailable",
+  "playbackFailed": "playback failed",
+  "purchaseVip": "Purchase VIP",
+  "adLoading": "Ad is loading, please try again in a moment",
+  "promotions": "Promotions",
+  "essentialPushHint": "Get essential push notifications, alerts, and more.",
+  "promotionsHint": "Get updates on new releases, events, and more.",
+  "shareTo": "Share to",
+  "and": "And",
+  "doNotHaveBrandAccount": "Do not have {brand} account?",
+  "@doNotHaveBrandAccount": {
+    "placeholders": {
+      "brand": {"type": "String"}
+    }
+  },
+  "noPaymentMethods": "No payment methods available for this build."
 }

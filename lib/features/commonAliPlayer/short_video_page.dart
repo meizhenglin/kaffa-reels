@@ -1294,7 +1294,7 @@ class _ShortVideoListPageState extends ConsumerState<ShortVideoListPage>
         if (mounted) {
           AppSnackBar.show(
             context,
-            message: 'Ad is loading, please try again in a moment',
+            message: AppLocalizations.of(context).adLoading,
           );
         }
       },
@@ -1376,7 +1376,7 @@ class _ShortVideoListPageState extends ConsumerState<ShortVideoListPage>
           final l10n = AppLocalizations.of(context);
           AppSnackBar.show(
             context,
-            message: '${l10n.unlockSuccess} -$episodePrice K Coin',
+            message: '${l10n.unlockSuccess} -$episodePrice ${l10n.kCoin}',
           );
         }
         debugPrint('[_tryAutoUnlockWithBalance] SUCCESS');

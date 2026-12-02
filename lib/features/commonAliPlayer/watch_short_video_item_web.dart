@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../l10n/app_localizations.dart';
 import 'hls_prefetch.dart';
 import 'playback_buffer_guard.dart';
 
@@ -548,7 +549,7 @@ class WatchShortVideoItemState extends State<WatchShortVideoItem> {
         );
         setState(() {
           _loading = false;
-          _error = 'Video URL unavailable';
+          _error = AppLocalizations.of(context).videoUrlUnavailable;
         });
       }
       return;
@@ -1167,7 +1168,7 @@ class WatchShortVideoItemState extends State<WatchShortVideoItem> {
         '[WatchShortVideoItem] giving up after $_errorRestarts rebuilds url=$_url',
       );
       if (mounted) {
-        setState(() => _error ??= 'playback failed');
+        setState(() => _error ??= AppLocalizations.of(context).playbackFailed);
       }
       return;
     }
@@ -1572,9 +1573,9 @@ class WatchShortVideoItemState extends State<WatchShortVideoItem> {
               color: Color(0xFF753900),
             ),
             const SizedBox(width: 6),
-            const Text(
-              'Purchase VIP',
-              style: TextStyle(
+            Text(
+              AppLocalizations.of(context).purchaseVip,
+              style: const TextStyle(
                 color: Color(0xFF753900),
                 fontSize: 16,
                 fontWeight: FontWeight.w700,

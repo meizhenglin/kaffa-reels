@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../components/preload_network_image.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../home/models/home_card_layout.dart';
 import '../../home/providers/last_watched_provider.dart';
@@ -455,6 +456,7 @@ class _PlayButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final l10n = AppLocalizations.of(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -486,7 +488,7 @@ class _PlayButton extends StatelessWidget {
             ),
             SizedBox(width: HomeCardLayout.bannerScaled(context, 9)),
             Text(
-              'Watch Now',
+              l10n.watchNow,
               style: TextStyle(
                 color: const Color(0xFF8F4EFF),
                 fontSize: HomeCardLayout.bannerScaled(context, 16),

@@ -404,6 +404,7 @@ class _ReportTextArea extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return SizedBox(
       key: fieldKey,
       height: 190,
@@ -420,7 +421,7 @@ class _ReportTextArea extends StatelessWidget {
           color: Colors.white,
         ),
         decoration: InputDecoration(
-          hintText: 'Complaint and ReportComplaint and Report',
+          hintText: l10n.complaintAndReport,
           hintStyle: const TextStyle(
             fontWeight: FontWeight.w400,
             fontSize: 13,

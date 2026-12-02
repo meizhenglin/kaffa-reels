@@ -5,6 +5,7 @@ import '../../../core/network/api_service.dart';
 import '../../../core/widgets/app_snack_bar.dart';
 import '../../../app/widgets/gradient_scaffold.dart';
 import '../../../components/rtl_back_button.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../home/pages/main_page.dart' show currentTabIndexProvider;
 import '../../auth/models/user_model.dart';
 import '../../auth/providers/auth_provider.dart';
@@ -52,6 +53,7 @@ class _PhotoSettingPageState extends ConsumerState<PhotoSettingPage> {
   }
 
   Future<void> _loadAvatars() async {
+    final l10n = AppLocalizations.of(context);
     setState(() => _isLoading = true);
     final resp = await apiServiceProvider.getAvatarList();
     if (!mounted) {
@@ -66,11 +68,12 @@ class _PhotoSettingPageState extends ConsumerState<PhotoSettingPage> {
       });
     } else {
       setState(() => _isLoading = false);
-      _showErrorMessage(resp.error ?? 'Failed to load avatars');
+      _showErrorMessage(resp.error ?? l10n.avatarLoadFailed);
     }
   }
 
   Future<void> _ensureRegistrationIdentity(RegistrationFlowContext registrationContext) async {
+    final l10n = AppLocalizations.of(context);
     final authNotifier = ref.read(authProvider.notifier);
     final authState = ref.read(authProvider);
     final session = authState.registrationSession;
@@ -86,7 +89,7 @@ class _PhotoSettingPageState extends ConsumerState<PhotoSettingPage> {
         .toLowerCase();
 
     if (session == null) {
-      throw Exception('Registration session expired. Please register again.');
+      throw Exception(l10n.registrationSessionExpired);
     }
 
     bool matchesCurrentUser(UserModel? user) {
@@ -102,7 +105,7 @@ class _PhotoSettingPageState extends ConsumerState<PhotoSettingPage> {
 
     final resp = await apiServiceProvider.getUserCenter();
     if (!resp.isSuccess || resp.data == null) {
-      throw Exception(resp.error ?? 'Failed to verify current account');
+      throw Exception(resp.error ?? l10n.failedToVerifyAccount);
     }
 
     final userData = resp.data as Map<String, dynamic>;
@@ -110,7 +113,7 @@ class _PhotoSettingPageState extends ConsumerState<PhotoSettingPage> {
 
     final refreshedUser = ref.read(authProvider).user;
     if (!matchesCurrentUser(refreshedUser)) {
-      throw Exception('Current login session does not match the newly registered account. Please log in again and retry.');
+      throw Exception(l10n.loginSessionMismatch);
     }
   }
 
@@ -129,6 +132,7 @@ class _PhotoSettingPageState extends ConsumerState<PhotoSettingPage> {
   }
 
   Future<void> _onContinue() async {
+    final l10n = AppLocalizations.of(context);
     if (_selectedAvatar == null || _isSubmitting) {
       return;
     }
@@ -139,7 +143,7 @@ class _PhotoSettingPageState extends ConsumerState<PhotoSettingPage> {
       if (widget.fromRegister) {
         final registrationContext = widget.registrationContext;
         if (registrationContext == null) {
-          throw Exception('Missing registration context');
+          throw Exception(l10n.missingRegistrationContext);
         }
         await _ensureRegistrationIdentity(registrationContext);
       }
@@ -148,7 +152,7 @@ class _PhotoSettingPageState extends ConsumerState<PhotoSettingPage> {
 
       final resp = await apiServiceProvider.getUserCenter();
       if (!resp.isSuccess) {
-        throw Exception(resp.error ?? 'Failed to update avatar');
+        throw Exception(resp.error ?? l10n.avatarUpdateFailed);
       }
 
       if (resp.data != null && mounted) {
@@ -170,7 +174,7 @@ class _PhotoSettingPageState extends ConsumerState<PhotoSettingPage> {
       }
       final message = error is Exception
           ? error.toString().replaceFirst('Exception: ', '')
-          : 'Failed to update avatar';
+          : l10n.avatarUpdateFailed;
       _showErrorMessage(message);
     } finally {
       if (mounted) {
@@ -182,6 +186,7 @@ class _PhotoSettingPageState extends ConsumerState<PhotoSettingPage> {
   @override
   Widget build(BuildContext context) {
     final auth = ref.watch(authProvider);
+    final l10n = AppLocalizations.of(context);
 
     // 游客直接跳转登录；注册补全流程允许临时放行
     if ((auth.user == null || auth.user!.isTourist) && !widget.fromRegister) {
@@ -216,11 +221,11 @@ class _PhotoSettingPageState extends ConsumerState<PhotoSettingPage> {
                     },
                     constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
                   ),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'Photo Setting',
+                      l10n.photoSetting,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 17,
                         fontWeight: FontWeight.w600,
@@ -245,10 +250,10 @@ class _PhotoSettingPageState extends ConsumerState<PhotoSettingPage> {
                       child: CircularProgressIndicator(color: Color(0xFF8F4EFF)),
                     )
                   : _avatars.isEmpty
-                      ? const Center(
+                      ? Center(
                           child: Text(
-                            'No avatars available',
-                            style: TextStyle(color: Colors.white54),
+                            l10n.noAvatarsAvailable,
+                            style: const TextStyle(color: Colors.white54),
                           ),
                         )
                       : GridView.builder(
@@ -306,10 +311,10 @@ class _PhotoSettingPageState extends ConsumerState<PhotoSettingPage> {
                     border: Border.all(color: const Color(0xFF8F4EFF), width: 1),
                     borderRadius: BorderRadius.circular(24),
                   ),
-                  child: const Text(
-                    'Skip',
+                  child: Text(
+                    l10n.skip,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Color(0xFF8F4EFF),
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
@@ -338,7 +343,7 @@ class _PhotoSettingPageState extends ConsumerState<PhotoSettingPage> {
                   borderRadius: BorderRadius.circular(24),
                 ),
                 child: Text(
-                  'confirm',
+                  l10n.common_confirm,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: _selectedAvatar != null && !_isSubmitting

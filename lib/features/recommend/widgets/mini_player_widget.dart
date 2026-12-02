@@ -114,7 +114,8 @@ class _MiniPlayerState extends ConsumerState<MiniPlayerWidget>
                             dramaId: state.dramaId,
                             episodes: state.episodes,
                           ),
-                          child: const Text('Retry', style: TextStyle(color: Colors.white)),
+                          child: Text(l10n.retry,
+                              style: const TextStyle(color: Colors.white)),
                         ),
                       ],
                     ),
@@ -186,14 +187,14 @@ class _MiniPlayerState extends ConsumerState<MiniPlayerWidget>
                 children: [
                   _ActionButton(
                     icon: Icons.thumb_up_outlined,
-                    label: 'Like',
-                    onTap: () => _showToast(context, 'Like'),
+                    label: l10n.like,
+                    onTap: () => _showToast(context, l10n.like),
                   ),
                   const SizedBox(height: 16),
                   _ActionButton(
                     icon: Icons.favorite_outline,
-                    label: 'Fav',
-                    onTap: () => _showToast(context, 'Favorite'),
+                    label: l10n.fav,
+                    onTap: () => _showToast(context, l10n.favorite),
                   ),
                   const SizedBox(height: 16),
                   _ActionButton(

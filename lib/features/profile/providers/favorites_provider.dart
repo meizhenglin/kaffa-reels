@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../app/providers/app_providers.dart' show localeProvider;
 import '../../../core/providers/auth_provider.dart' show apiServiceProviderRef;
+import '../../../l10n/l10n_for_locale.dart';
 import '../../recommend/models/drama.dart';
 
 const int favoritesPageSize = 21;
@@ -115,7 +117,8 @@ class FavoritesNotifier extends StateNotifier<FavoritesState> {
         status: FavoritesStatus.error,
         isLoadingMore: false,
         isRefreshing: false,
-        errorMessage: response.error ?? 'Failed to load favorites',
+        errorMessage: response.error ??
+            l10nForLocale(_ref.read(localeProvider)).failedToLoadFavorites,
       );
       return;
     }

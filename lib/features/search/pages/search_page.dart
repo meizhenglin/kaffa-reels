@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../home/models/home_card_layout.dart';
 import '../../../app/widgets/gradient_scaffold.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../components/rtl_back_button.dart';
 import '../../../components/preload_network_image.dart';
 import '../../auth/providers/auth_provider.dart';
@@ -93,6 +94,7 @@ class _SearchPageState extends ConsumerState<SearchPage>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final search = ref.watch(searchPageProvider);
     final hasSearch = search.hasActiveSearch;
 
@@ -104,13 +106,13 @@ class _SearchPageState extends ConsumerState<SearchPage>
               _buildSearchBar(),
               const SizedBox(height: 12),
               if (!hasSearch) ...[
-                const Padding(
-                  padding: EdgeInsetsDirectional.symmetric(horizontal: 16),
+                Padding(
+                  padding: const EdgeInsetsDirectional.symmetric(horizontal: 16),
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: Text(
-                      'Popularity Hot List',
-                      style: TextStyle(
+                      l10n.popularityHotList,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
@@ -292,6 +294,7 @@ class _SearchPageState extends ConsumerState<SearchPage>
   }
 
   Widget _buildSearchResults(SearchPageState search) {
+    final l10n = AppLocalizations.of(context);
     if (search.isLoadingResults && search.searchResults.isEmpty) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -304,10 +307,10 @@ class _SearchPageState extends ConsumerState<SearchPage>
       );
     }
     if (search.searchResults.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
-          'No results',
-          style: TextStyle(color: Colors.white70),
+          l10n.noResults,
+          style: const TextStyle(color: Colors.white70),
         ),
       );
     }
@@ -369,6 +372,7 @@ class _SearchResultItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return RepaintBoundary(
       child: GestureDetector(
         onTap: onTap,
@@ -414,9 +418,9 @@ class _SearchResultItem extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 4),
-                    const Text(
-                      'Translated Series',
-                      style: TextStyle(
+                    Text(
+                      l10n.translatedSeries,
+                      style: const TextStyle(
                         color: Color(0xFF666666),
                         fontSize: 11,
                       ),
