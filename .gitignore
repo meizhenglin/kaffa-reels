@@ -48,3 +48,7 @@ app.*.map.json
 # （package_info_plus 在 Web 上读这个文件拿到版本号）
 web/version.json
 node_modules
+
+# 软著申请材料(文档另行保管,不入仓库)
+Kaffa Reels短剧APP软件著作权申请书*
+_iap_商品列表.md
