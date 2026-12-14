@@ -214,6 +214,8 @@ Future<String?> showShareSheet(BuildContext context, ShareContent content) async
       color: const Color(0xFF1877F2),
       badge: 'f',
     ),
+    // TikTok / 分享封面 暂时隐藏：TikTok 走系统图片分享，需要用户再选一次 App，
+    // 体验不如直达；封面分享与之重复。需要时把对应 _ShareOption 加回来即可。
     _ShareOption(
       _whatsappPlatformId,
       l10n.shareWhatsapp,
@@ -225,10 +227,6 @@ Future<String?> showShareSheet(BuildContext context, ShareContent content) async
       l10n.shareTelegram,
       color: const Color(0xFF0088CC),
       badge: 'T',
-    ),
-    _ShareOption(
-      _coverSharePlatformId,
-      l10n.shareWithCover,
     ),
     _ShareOption(_copyPlatformId, l10n.copyLink),
   ];
@@ -301,7 +299,7 @@ Future<String?> showShareSheet(BuildContext context, ShareContent content) async
   );
   if (platform == null) return null;
 
-  if (platform == _coverSharePlatformId) {
+  if (platform == _coverSharePlatformId || platform == _tiktokPlatformId) {
     final shared = await _shareWithCover(content);
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -498,4 +496,5 @@ const String _coverSharePlatformId = 'cover_share';
 const String _facebookPlatformId = 'facebook';
 const String _whatsappPlatformId = 'whatsapp';
 const String _telegramPlatformId = 'telegram';
+const String _tiktokPlatformId = 'tiktok';
 
