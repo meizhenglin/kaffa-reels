@@ -37,6 +37,8 @@
 		<string>fbauth2</string>
 		<string>fbshareprotocol</string>
 		<string>fb-messenger-share-api</string>
+		<!-- 分享时用 fb:// 拉起 Facebook 客户端内的分享页 -->
+		<string>fb</string>
 		<!-- TikTok / Douyin (检测 App 是否安装、ShareSDK 分享) -->
 		<string>snssdk1233</string>
 		<string>snssdk1230</string>
@@ -47,6 +49,9 @@
 		<!-- Twitter / X (ShareSDK 回跳) -->
 		<string>twitter</string>
 		<string>twitterauth</string>
+		<!-- WhatsApp / Telegram 官方分享链接拉起 -->
+		<string>whatsapp</string>
+		<string>telegram</string>
 	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>

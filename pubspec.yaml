@@ -45,6 +45,7 @@ dependencies:
   # Firebase & Auth
   firebase_core: ^3.0.0
   firebase_auth: ^5.0.0
+  firebase_analytics: ^11.4.0
   app_google_sign_in:
     path: packages/app_google_sign_in
   sign_in_with_apple: ^6.0.0

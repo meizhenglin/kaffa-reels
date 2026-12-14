@@ -164,6 +164,10 @@
         </intent>
         <package android:name="com.google.android.gms"/>
         <package android:name="com.twitter.android"/>
+        <!-- WhatsApp / Telegram 官方分享链接与客户端拉起 -->
+        <package android:name="com.whatsapp"/>
+        <package android:name="com.whatsapp.w4b"/>
+        <package android:name="org.telegram.messenger"/>
         <!-- Facebook Login (Android 11+ package visibility): 让 SDK 能查询 Facebook App / Chrome CustomTabs -->
         <package android:name="com.facebook.katana"/>
         <package android:name="com.facebook.lite"/>
@@ -176,6 +180,11 @@
         <package android:name="com.google.android.apps.chrome"/>
         <intent>
             <action android:name="android.support.customtabs.action.CustomTabsService"/>
+        </intent>
+        <!-- 分享时用 fb:// 拉起 Facebook 客户端内的分享页 -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="fb"/>
         </intent>
     </queries>
 </manifest>

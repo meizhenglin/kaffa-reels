@@ -12,8 +12,8 @@ MobSDK {
                 appKey "1153560107115108"
                 appSecret "df2865bc78128762e7ed0e65ab08d179"
                 callbackUri "https://mob.com"
-                // 使用 ShareSDK OAuth 网页授权，避免依赖 Facebook 客户端的本地登录配置。
-                shareByAppClient false
+                // 优先拉起 Facebook 客户端分享（可携带封面图）；客户端不可用时会回退网页分享。
+                shareByAppClient true
                 enable true
             }
             Twitter {

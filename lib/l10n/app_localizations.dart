@@ -2983,6 +2983,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No payment methods available for this build.'**
   String get noPaymentMethods;
+
+  /// No description provided for @copyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get copyLink;
+
+  /// No description provided for @copiedToClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied to clipboard'**
+  String get copiedToClipboard;
+
+  /// No description provided for @shareWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get shareWhatsapp;
+
+  /// No description provided for @shareTelegram.
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram'**
+  String get shareTelegram;
+
+  /// No description provided for @shareSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared successfully'**
+  String get shareSuccess;
+
+  /// No description provided for @shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing failed. Please try again.'**
+  String get shareFailed;
+
+  /// No description provided for @sharePlatformX.
+  ///
+  /// In en, this message translates to:
+  /// **'Twitter / X'**
+  String get sharePlatformX;
+
+  /// No description provided for @sharePlatformFacebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Facebook'**
+  String get sharePlatformFacebook;
+
+  /// No description provided for @wishlisted.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlisted'**
+  String get wishlisted;
+
+  /// No description provided for @addedToWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to wishlist'**
+  String get addedToWishlist;
+
+  /// No description provided for @removedFromWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from wishlist'**
+  String get removedFromWishlist;
+
+  /// No description provided for @shareWithCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with cover'**
+  String get shareWithCover;
 }
 
 class _AppLocalizationsDelegate

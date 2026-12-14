@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:sharesdk_plugin/sharesdk_plugin.dart';
 
 import '../core/config/build_flavor.dart';
+
+enum AppShareResult { success, cancel, fail }
 
 class ShareService {
   static bool _initialized = false;
@@ -28,18 +32,19 @@ class ShareService {
     }
   }
 
-  static void share({
+  static Future<AppShareResult> share({
     required String platformName,
     required String title,
     String? text,
     String? url,
     String? imageUrl,
-  }) {
+  }) async {
+    final completer = Completer<AppShareResult>();
     try {
       final platform = _getPlatform(platformName);
       if (platform == null) {
         print('[ShareService] unknown platform: $platformName');
-        return;
+        return AppShareResult.fail;
       }
 
       final params = SSDKMap();
@@ -57,7 +62,7 @@ class ShareService {
         SSDKContentTypes.auto,
       );
 
-      SharesdkPlugin.share(platform, params, (
+      await SharesdkPlugin.share(platform, params, (
         state,
         userData,
         contentEntity,
@@ -66,10 +71,23 @@ class ShareService {
         print(
           '[ShareService] share $platformName state=$state err=${error.code}',
         );
+        if (completer.isCompleted) return;
+        switch (state) {
+          case SSDKResponseState.Success:
+            completer.complete(AppShareResult.success);
+            break;
+          case SSDKResponseState.Cancel:
+            completer.complete(AppShareResult.cancel);
+            break;
+          default:
+            completer.complete(AppShareResult.fail);
+        }
       });
     } catch (e) {
       print('[ShareService] share failed: $e');
+      if (!completer.isCompleted) completer.complete(AppShareResult.fail);
     }
+    return completer.future;
   }
 
   static ShareSDKPlatform? _getPlatform(String name) {

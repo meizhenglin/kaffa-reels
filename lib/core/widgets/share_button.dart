@@ -1,4 +1,13 @@
+import 'dart:async';
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../features/recommend/models/video_info.dart';
@@ -12,6 +21,7 @@ class ShareContent {
     this.text,
     this.url,
     this.imageUrl,
+    this.contentId,
   });
 
   final String title;
@@ -19,18 +29,23 @@ class ShareContent {
   final String? url;
   final String? imageUrl;
 
+  /// 埋点用的内容 ID（短剧为 videoId），便于统计各内容分享效果。
+  final String? contentId;
+
   /// 从 [VideoInfo] 构造默认分享参数。
-  /// [shareUrlBuilder] 允许业务方定制短剧页 URL（默认 `https://h5.qahwatv.com/`）。
+  /// [shareUrlBuilder] 允许业务方定制短剧页 URL，默认生成可直接打开播放器并定位剧集的深链。
   factory ShareContent.fromVideo(
     VideoInfo video, {
     String Function(VideoInfo)? shareUrlBuilder,
     String? hashtag,
   }) {
-    final url = (shareUrlBuilder ?? _defaultShareUrlBuilder)(video);
-    final buffer = StringBuffer()
-      ..writeln('🎬 ${video.title}')
-      ..writeln()
-      ..writeln(url);
+    final url = (shareUrlBuilder ?? buildShareUrl)(video);
+    final description = video.content.trim();
+    final buffer = StringBuffer()..writeln(video.title);
+    if (description.isNotEmpty) {
+      buffer..writeln()..writeln(description);
+    }
+    buffer..writeln()..writeln(url);
     if (hashtag != null && hashtag.isNotEmpty) {
       buffer
         ..writeln()
@@ -41,17 +56,182 @@ class ShareContent {
       text: buffer.toString(),
       url: url,
       imageUrl: video.coverUrl,
+      contentId: video.videoId.toString(),
     );
   }
 
-  static String _defaultShareUrlBuilder(VideoInfo video) =>
-      'https://h5.qahwatv.com/';
+  /// H5 服务器（nginx）没有为 Flutter Web 配置 SPA 回退，/short-video 会 404，
+  /// 因此分享链接走根路径 + query；App 加载后由 router_config.dart 的 redirect
+  /// 在客户端内部跳转到 /short-video。
+  static String buildShareUrl(VideoInfo video) {
+    final initialIndex = video.serialNum > 1 ? video.serialNum - 1 : 0;
+    return Uri.https(
+      'h5.qahwatv.com',
+      '/',
+      {
+        'videoId': video.videoId.toString(),
+        'episodesId': video.id.toString(),
+        'initialIndex': initialIndex.toString(),
+      },
+    ).toString();
+  }
+}
+
+/// 通过官方网页链接分享（Web 端或原生 ShareSDK 失败时的兜底）。
+Future<bool> _launchLinkShare(String platform, ShareContent content) async {
+  final text = content.text ?? content.title;
+  final link = content.url ?? '';
+
+  Future<bool> tryLaunch(Uri uri) async {
+    try {
+      return await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // Facebook 不走 ShareSDK 的网页分享：那条链路依赖 FB 后台配置的
+  // 「有效 OAuth 重定向 URI」，配置不匹配时 WebView 打开后会立刻把
+  // fb<APP_ID> scheme 回跳到本应用，表现就是「屏幕一闪还停在 App 里」。
+  // 这里改成官方 sharer 链接：装了客户端时先尝试在客户端内打开，否则交给浏览器。
+  if (platform == _facebookPlatformId) {
+    final sharer = Uri.https('www.facebook.com', '/sharer/sharer.php', {
+      'u': link,
+    });
+    if (!kIsWeb) {
+      final inAppShare = Uri.parse(
+        'fb://facewebmodal/f?href=${Uri.encodeComponent(sharer.toString())}',
+      );
+      if (await tryLaunch(inAppShare)) return true;
+    }
+    return tryLaunch(sharer);
+  }
+
+  final uri = platform == _whatsappPlatformId
+      ? Uri.https('wa.me', '', {
+          'text': [text, link].where((s) => s.isNotEmpty).join('\n'),
+        })
+      : Uri.https('t.me', '/share/url', {'url': link, 'text': text});
+  return tryLaunch(uri);
+}
+
+/// 按文件头识别封面实际格式，避免把 PNG/WebP 声明成 JPEG 导致社交 App 解码失败。
+({String name, String mimeType}) _coverFileMeta(Uint8List bytes) {
+  if (bytes.length >= 3 &&
+      bytes[0] == 0xFF &&
+      bytes[1] == 0xD8 &&
+      bytes[2] == 0xFF) {
+    return (name: 'cover.jpg', mimeType: 'image/jpeg');
+  }
+  if (bytes.length >= 4 &&
+      bytes[0] == 0x89 &&
+      bytes[1] == 0x50 &&
+      bytes[2] == 0x4E &&
+      bytes[3] == 0x47) {
+    return (name: 'cover.png', mimeType: 'image/png');
+  }
+  if (bytes.length >= 12 &&
+      String.fromCharCodes(bytes.sublist(0, 4)) == 'RIFF' &&
+      String.fromCharCodes(bytes.sublist(8, 12)) == 'WEBP') {
+    return (name: 'cover.webp', mimeType: 'image/webp');
+  }
+  if (bytes.length >= 4 &&
+      String.fromCharCodes(bytes.sublist(0, 4)) == 'GIF8') {
+    return (name: 'cover.gif', mimeType: 'image/gif');
+  }
+  return (name: 'cover.jpg', mimeType: 'image/jpeg');
+}
+
+/// 用系统分享面板发送封面图 + 文案 + 链接。
+/// 链接预览的 OG 图片由服务器决定，无法按剧动态设置；
+/// 直接带图分享是纯客户端可行的替代方案。
+Future<bool> _shareWithCover(ShareContent content) async {
+  final imageUrl = content.imageUrl;
+  if (imageUrl == null || imageUrl.isEmpty) return false;
+  try {
+    final response = await Dio().get<List<int>>(
+      imageUrl,
+      options: Options(responseType: ResponseType.bytes),
+    );
+    final data = response.data;
+    if (data == null || data.isEmpty) return false;
+    final bytes = Uint8List.fromList(data);
+    final fileMeta = _coverFileMeta(bytes);
+    final result = await Share.shareXFiles(
+      [
+        XFile.fromData(
+          bytes,
+          name: fileMeta.name,
+          mimeType: fileMeta.mimeType,
+        ),
+      ],
+      text: [content.title, content.url ?? '']
+          .where((s) => s.isNotEmpty)
+          .join('\n'),
+    );
+    return result.status == ShareResultStatus.success;
+  } catch (_) {
+    return false;
+  }
 }
 
 /// 显示分享平台选择 sheet，命中后调用 [ShareService.share]。
 /// 返回用户最终选择的平台 id，未选则返回 null。
 Future<String?> showShareSheet(BuildContext context, ShareContent content) async {
   final l10n = AppLocalizations.of(context);
+  void logShare(String platform, AppShareResult result) {
+    try {
+      unawaited(
+        FirebaseAnalytics.instance
+            .logEvent(
+              name: 'share',
+              parameters: {
+                'platform': platform,
+                'result': result.name,
+                'content_id': content.contentId ?? '',
+              },
+            )
+            .catchError((_) {}),
+      );
+    } catch (_) {
+      // Web 缺少 measurementId 等环境下埋点失败不应影响分享本身。
+    }
+  }
+
+  // Twitter/X、Facebook 走原生 ShareSDK，Web 上不可用；
+  // WhatsApp/Telegram 走官方网页分享链接，原生与 Web 都可用。
+  final options = <_ShareOption>[
+    if (!kIsWeb)
+      _ShareOption(
+        'twitter',
+        l10n.sharePlatformX,
+        color: const Color(0xFF000000),
+        badge: '𝕏',
+      ),
+    _ShareOption(
+      _facebookPlatformId,
+      l10n.sharePlatformFacebook,
+      color: const Color(0xFF1877F2),
+      badge: 'f',
+    ),
+    _ShareOption(
+      _whatsappPlatformId,
+      l10n.shareWhatsapp,
+      color: const Color(0xFF25D366),
+      badge: 'W',
+    ),
+    _ShareOption(
+      _telegramPlatformId,
+      l10n.shareTelegram,
+      color: const Color(0xFF0088CC),
+      badge: 'T',
+    ),
+    _ShareOption(
+      _coverSharePlatformId,
+      l10n.shareWithCover,
+    ),
+    _ShareOption(_copyPlatformId, l10n.copyLink),
+  ];
   final platform = await showModalBottomSheet<String>(
     context: context,
     backgroundColor: Colors.transparent,
@@ -87,9 +267,25 @@ Future<String?> showShareSheet(BuildContext context, ShareContent content) async
                   ),
                 ),
               ),
-              ..._kShareOptions.map(
+              ...options.map(
                 (o) => ListTile(
-                  leading: const Icon(Icons.share, color: Colors.white70),
+                  leading: o.id == _copyPlatformId
+                      ? const Icon(Icons.content_copy, color: Colors.white70)
+                      : o.id == _coverSharePlatformId
+                          ? const Icon(Icons.image_outlined,
+                              color: Colors.white70)
+                          : CircleAvatar(
+                          radius: 18,
+                          backgroundColor: o.color,
+                          child: Text(
+                            o.badge ?? '',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                            ),
+                          ),
+                        ),
                   title: Text(
                     o.label,
                     style: const TextStyle(color: Colors.white),
@@ -104,13 +300,72 @@ Future<String?> showShareSheet(BuildContext context, ShareContent content) async
     },
   );
   if (platform == null) return null;
-  ShareService.share(
+
+  if (platform == _coverSharePlatformId) {
+    final shared = await _shareWithCover(content);
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(shared ? l10n.shareSuccess : l10n.shareFailed),
+        ),
+      );
+    }
+    logShare(platform, shared ? AppShareResult.success : AppShareResult.fail);
+    return platform;
+  }
+
+  if (platform == _copyPlatformId) {
+    await Clipboard.setData(
+      ClipboardData(text: content.url ?? content.text ?? ''),
+    );
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.copiedToClipboard)),
+      );
+    }
+    logShare(platform, AppShareResult.success);
+    return platform;
+  }
+
+  // Facebook / WhatsApp / Telegram 统一走官方链接，原生与 Web 行为一致，
+  // 也不受 ShareSDK 渠道配置（OAuth 回调、机器人 token 等）影响。
+  if (platform == _facebookPlatformId ||
+      platform == _whatsappPlatformId ||
+      platform == _telegramPlatformId) {
+    final launched = await _launchLinkShare(platform, content);
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            launched ? l10n.shareSuccess : l10n.shareFailed,
+          ),
+        ),
+      );
+    }
+    logShare(platform, launched ? AppShareResult.success : AppShareResult.fail);
+    return platform;
+  }
+
+  if (kIsWeb) return null;
+  final result = await ShareService.share(
     platformName: platform,
     title: content.title,
     text: content.text,
     url: content.url,
     imageUrl: content.imageUrl,
   );
+  if (context.mounted && result != AppShareResult.cancel) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          result == AppShareResult.success
+              ? l10n.shareSuccess
+              : l10n.shareFailed,
+        ),
+      ),
+    );
+  }
+  logShare(platform, result);
   return platform;
 }
 
@@ -231,13 +486,16 @@ class ShareButton extends StatelessWidget {
 }
 
 class _ShareOption {
-  const _ShareOption(this.id, this.label);
+  const _ShareOption(this.id, this.label, {this.color, this.badge});
   final String id;
   final String label;
+  final Color? color;
+  final String? badge;
 }
 
-const List<_ShareOption> _kShareOptions = [
-  _ShareOption('twitter', 'Twitter / X'),
-  _ShareOption('facebook', 'Facebook'),
-];
+const String _copyPlatformId = 'copy';
+const String _coverSharePlatformId = 'cover_share';
+const String _facebookPlatformId = 'facebook';
+const String _whatsappPlatformId = 'whatsapp';
+const String _telegramPlatformId = 'telegram';
 

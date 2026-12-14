@@ -537,5 +537,17 @@
       "brand": {"type": "String"}
     }
   },
-  "noPaymentMethods": "لا توجد طرق دفع متاحة لهذا الإصدار."
+  "noPaymentMethods": "لا توجد طرق دفع متاحة لهذا الإصدار.",
+  "copyLink": "نسخ الرابط",
+  "copiedToClipboard": "تم نسخ الرابط",
+  "shareWhatsapp": "واتساب",
+  "shareTelegram": "تيليجرام",
+  "shareSuccess": "تمت المشاركة بنجاح",
+  "shareFailed": "فشلت المشاركة. يرجى المحاولة مرة أخرى.",
+  "sharePlatformX": "تويتر / إكس",
+  "sharePlatformFacebook": "فيسبوك",
+  "wishlisted": "في قائمة الأمنيات",
+  "addedToWishlist": "تمت الإضافة إلى قائمة الأمنيات",
+  "removedFromWishlist": "تمت الإزالة من قائمة الأمنيات",
+  "shareWithCover": "مشاركة بالغلاف"
 }

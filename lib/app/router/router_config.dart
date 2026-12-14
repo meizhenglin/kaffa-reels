@@ -197,7 +197,22 @@ final routerProvider = Provider<GoRouter>((ref) {
 
     /// 路由守卫：每次路由变化时都会执行
     redirect: (context, state) {
-      // 目前不执行任何重定向。已登录用户访问 auth 页是正常行为。
+      // 分享深链使用根路径 + query（H5 服务器未做 SPA 回退，/short-video 会 404）。
+      // 应用加载后在这里客户端内跳转到播放器，不需要服务器重写规则。
+      if (state.uri.path == '/' &&
+          state.uri.queryParameters.containsKey('videoId')) {
+        final q = state.uri.queryParameters;
+        return Uri(
+          path: '/short-video',
+          queryParameters: {
+            'videoId': q['videoId'] ?? '',
+            if ((q['episodesId'] ?? '').isNotEmpty)
+              'episodesId': q['episodesId']!,
+            if ((q['initialIndex'] ?? '').isNotEmpty)
+              'initialIndex': q['initialIndex']!,
+          },
+        ).toString();
+      }
       return null;
     },
 

@@ -588,5 +588,17 @@
       "brand": {"type": "String"}
     }
   },
-  "noPaymentMethods": "No payment methods available for this build."
+  "noPaymentMethods": "No payment methods available for this build.",
+  "copyLink": "Copy link",
+  "copiedToClipboard": "Link copied to clipboard",
+  "shareWhatsapp": "WhatsApp",
+  "shareTelegram": "Telegram",
+  "shareSuccess": "Shared successfully",
+  "shareFailed": "Sharing failed. Please try again.",
+  "sharePlatformX": "Twitter / X",
+  "sharePlatformFacebook": "Facebook",
+  "wishlisted": "Wishlisted",
+  "addedToWishlist": "Added to wishlist",
+  "removedFromWishlist": "Removed from wishlist",
+  "shareWithCover": "Share with cover"
 }

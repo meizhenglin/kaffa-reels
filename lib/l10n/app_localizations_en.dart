@@ -1535,4 +1535,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noPaymentMethods => 'No payment methods available for this build.';
+
+  @override
+  String get copyLink => 'Copy link';
+
+  @override
+  String get copiedToClipboard => 'Link copied to clipboard';
+
+  @override
+  String get shareWhatsapp => 'WhatsApp';
+
+  @override
+  String get shareTelegram => 'Telegram';
+
+  @override
+  String get shareSuccess => 'Shared successfully';
+
+  @override
+  String get shareFailed => 'Sharing failed. Please try again.';
+
+  @override
+  String get sharePlatformX => 'Twitter / X';
+
+  @override
+  String get sharePlatformFacebook => 'Facebook';
+
+  @override
+  String get wishlisted => 'Wishlisted';
+
+  @override
+  String get addedToWishlist => 'Added to wishlist';
+
+  @override
+  String get removedFromWishlist => 'Removed from wishlist';
+
+  @override
+  String get shareWithCover => 'Share with cover';
 }

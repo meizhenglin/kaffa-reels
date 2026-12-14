@@ -1,8 +1,10 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../app/widgets/gradient_scaffold.dart';
 import '../../../core/ads/ad_mediator.dart';
 import '../../../core/providers/auth_provider.dart' show apiServiceProviderRef;
+import '../../../core/widgets/share_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../models/game_detail.dart';
 import '../services/game_service.dart';
@@ -22,7 +24,10 @@ class GameDetailPage extends ConsumerStatefulWidget {
 }
 
 class _GameDetailPageState extends ConsumerState<GameDetailPage> {
+  static const String _kWishlistKey = 'game_wishlist_ids';
+
   GameDetail? _gameDetail;
+  bool _isWishlisted = false;
 
   // Popup state
   bool _showRewardPopup = false;
@@ -46,11 +51,40 @@ class _GameDetailPageState extends ConsumerState<GameDetailPage> {
 
       if (response.isSuccess && response.data is Map<String, dynamic>) {
         final detail = GameDetail.fromJson(response.data as Map<String, dynamic>);
+        final prefs = await SharedPreferences.getInstance();
+        final wishlist = prefs.getStringList(_kWishlistKey) ?? [];
+        if (!mounted) return;
         setState(() {
           _gameDetail = detail;
+          _isWishlisted = wishlist.contains(detail.id?.toString());
         });
       }
     } catch (_) {}
+  }
+
+  Future<void> _toggleWishlist() async {
+    final game = _gameDetail;
+    if (game?.id == null) return;
+    final id = game!.id!.toString();
+    final prefs = await SharedPreferences.getInstance();
+    final wishlist = <String>{...(prefs.getStringList(_kWishlistKey) ?? [])};
+    final added = !wishlist.contains(id);
+    if (added) {
+      wishlist.add(id);
+    } else {
+      wishlist.remove(id);
+    }
+    await prefs.setStringList(_kWishlistKey, wishlist.toList());
+    if (!mounted) return;
+    setState(() => _isWishlisted = added);
+    final l10n = AppLocalizations.of(context);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          added ? l10n.addedToWishlist : l10n.removedFromWishlist,
+        ),
+      ),
+    );
   }
 
   Future<void> _handlePlayAction() async {
@@ -111,7 +145,7 @@ class _GameDetailPageState extends ConsumerState<GameDetailPage> {
                         const SizedBox(height: 20),
                         _buildInstallButton(game, l10n),
                         const SizedBox(height: 24),
-                        _buildShareRow(l10n),
+                        _buildShareRow(l10n, game: game),
                         const SizedBox(height: 24),
                         _buildScreenshots(game, l10n),
                         const SizedBox(height: 24),
@@ -575,20 +609,42 @@ class _GameDetailPageState extends ConsumerState<GameDetailPage> {
     );
   }
 
-  Widget _buildShareRow(AppLocalizations l10n) {
+  Widget _buildShareRow(AppLocalizations l10n, {GameDetail? game}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _buildShareItem('assets/images/share.png', l10n.shareLower),
+        _buildShareItem(
+          'assets/images/share.png',
+          l10n.shareLower,
+          onTap: game == null
+              ? null
+              : () => showShareSheet(
+                    context,
+                    ShareContent(
+                      title: game.name,
+                      text: game.description,
+                      url: game.h5Url ?? game.downloadUrl,
+                      imageUrl: game.icon,
+                    ),
+                  ),
+        ),
         const SizedBox(width: 24),
-        _buildShareItem('assets/images/addwishlist.png', l10n.addToWishlist),
+        _buildShareItem(
+          'assets/images/addwishlist.png',
+          _isWishlisted ? l10n.wishlisted : l10n.addToWishlist,
+          onTap: game == null ? null : _toggleWishlist,
+        ),
       ],
     );
   }
 
-  Widget _buildShareItem(String iconPath, String label) {
+  Widget _buildShareItem(
+    String iconPath,
+    String label, {
+    VoidCallback? onTap,
+  }) {
     return GestureDetector(
-      onTap: () {},
+      onTap: onTap,
       child: Row(
         children: [
           Image.asset(

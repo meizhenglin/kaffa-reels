@@ -1531,4 +1531,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noPaymentMethods => 'لا توجد طرق دفع متاحة لهذا الإصدار.';
+
+  @override
+  String get copyLink => 'نسخ الرابط';
+
+  @override
+  String get copiedToClipboard => 'تم نسخ الرابط';
+
+  @override
+  String get shareWhatsapp => 'واتساب';
+
+  @override
+  String get shareTelegram => 'تيليجرام';
+
+  @override
+  String get shareSuccess => 'تمت المشاركة بنجاح';
+
+  @override
+  String get shareFailed => 'فشلت المشاركة. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get sharePlatformX => 'تويتر / إكس';
+
+  @override
+  String get sharePlatformFacebook => 'فيسبوك';
+
+  @override
+  String get wishlisted => 'في قائمة الأمنيات';
+
+  @override
+  String get addedToWishlist => 'تمت الإضافة إلى قائمة الأمنيات';
+
+  @override
+  String get removedFromWishlist => 'تمت الإزالة من قائمة الأمنيات';
+
+  @override
+  String get shareWithCover => 'مشاركة بالغلاف';
 }
